@@ -1,18 +1,44 @@
 services:
   - type: web
-    name: fitmanager-pro
-    env: php
+    name: fitmanager-web
+    runtime: docker
     plan: free
-    buildCommand: "composer install --no-dev --optimize-autoloader && npm install && npm run build"
-    startCommand: "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT"
+    branch: main
+    healthCheckPath: /up
     envVars:
+      - key: APP_NAME
+        value: FitManager
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
-        value: false
+        value: "false"
       - key: APP_KEY
-        generateValue: true
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
       - key: DB_CONNECTION
-        value: sqlite
-      - key: FIREBASE_PROJECT_ID
-        value: FitManager
+        value: pgsql
+      - key: DB_HOST
+        value: aws-2-us-east-1.pooler.supabase.com
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        value: postgres.lhavliwkqnxktmbfzyzx
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
