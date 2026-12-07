@@ -1,173 +1,487 @@
-@extends('app', ['title' => 'Panel de Control & Accesos'])
+@extends('app', ['title' => 'Panel de Control & Accesos', 'fullBleedHero' => true])
 
 @section('content')
 @php
-    $heroStudio = file_exists(public_path('img/branding/studio_hero.jpg'))
-        ? asset('img/branding/studio_hero.jpg')
-        : asset('img/branding/login_hero.jpg');
-    $coachStudio = file_exists(public_path('img/branding/coach_studio.jpg'))
-        ? asset('img/branding/coach_studio.jpg')
-        : asset('img/branding/athlete_training.jpg');
+    $heroPanoramic = file_exists(public_path('img/modulos/hero_panoramic.jpg'))
+        ? asset('img/modulos/hero_panoramic.jpg')
+        : asset('img/branding/studio_hero.jpg');
+    $coachHero = file_exists(public_path('img/modulos/coach_hero.jpg'))
+        ? asset('img/modulos/coach_hero.jpg')
+        : asset('img/branding/coach_studio.jpg');
     $puertaUrl = route('qr.puerta', ['code' => $codigoPuertaDiario ?? '']);
+
+    $modulosInteractivos = [
+        [
+            'title' => 'Casilleros Inteligentes',
+            'subtitle' => 'Asignación y liberación rápida de lockers',
+            'desc' => 'Administra el estado de cada casillero en tiempo real, asigna lockers a socios activos y controla disponibilidad al instante.',
+            'badge' => 'Zona Vestidores',
+            'icon' => 'lock',
+            'img' => asset('img/modulos/casilleros.jpg'),
+            'url' => route('casilleros.index'),
+            'cta' => 'Entrar a Casilleros',
+        ],
+        [
+            'title' => 'Máquinas & Biomecánica',
+            'subtitle' => 'Inventario, estado y mantenimiento',
+            'desc' => 'Supervisa equipos de musculación y cardio, registra mantenimientos preventivos y consulta disponibilidad operativa.',
+            'badge' => 'Equipamiento Pro',
+            'icon' => 'settings',
+            'img' => asset('img/modulos/maquinas.jpg'),
+            'url' => route('maquinas.index'),
+            'cta' => 'Ver Máquinas',
+        ],
+        [
+            'title' => 'Planes & Tarifas',
+            'subtitle' => 'Catálogo comercial y duraciones',
+            'desc' => 'Configura membresías VIP, Pro y Black, ajusta precios, beneficios y promociones visibles para el auto-registro QR.',
+            'badge' => 'Comercial',
+            'icon' => 'sell',
+            'img' => asset('img/modulos/planes.jpg'),
+            'url' => route('planes.index'),
+            'cta' => 'Gestionar Planes',
+        ],
+        [
+            'title' => 'Atletas & Personal',
+            'subtitle' => 'Directorio de socios, coaches y staff',
+            'desc' => 'Consulta perfiles completos, carnets de identidad, roles de acceso y actividad de cada miembro del gimnasio.',
+            'badge' => 'Comunidad',
+            'icon' => 'group',
+            'img' => asset('img/modulos/atletas.jpg'),
+            'url' => route('usuarios.index'),
+            'cta' => 'Abrir Directorio',
+        ],
+        [
+            'title' => 'Biometría & Evaluaciones',
+            'subtitle' => 'Peso, IMC y progreso corporal',
+            'desc' => 'Registra mediciones antropométricas periódicas para seguir la evolución física de cada atleta con precisión.',
+            'badge' => 'Salud & Datos',
+            'icon' => 'monitoring',
+            'img' => asset('img/modulos/evaluaciones.jpg'),
+            'url' => route('evaluaciones.index'),
+            'cta' => 'Ver Evaluaciones',
+        ],
+        [
+            'title' => 'Rutinas & Motor IA',
+            'subtitle' => 'Planes de entrenamiento personalizados',
+            'desc' => 'Crea y asigna rutinas por objetivo con ejercicios vinculados a las máquinas del club y seguimiento móvil.',
+            'badge' => 'Entrenamiento IA',
+            'icon' => 'auto_awesome',
+            'img' => asset('img/modulos/rutinas.jpg'),
+            'url' => route('rutinas.index'),
+            'cta' => 'Explorar Rutinas',
+        ],
+    ];
 @endphp
 
-<div class="space-y-6 sm:space-y-8">
-    <!-- Hero Editorial Morado (Fiel a REFERENCIA FitManager Pro Studio) -->
-    <section class="relative overflow-hidden rounded-2xl bg-brand-800 text-white shadow-floating fm-fade-up">
-        <img src="{{ $heroStudio }}" alt="Interior moderno FitManager Pro Studio"
-             class="absolute inset-0 w-full h-full object-cover object-center opacity-35 fm-hero-bg pointer-events-none">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#420093]/95 via-[#5B21B6]/85 to-[#420093]/75 pointer-events-none"></div>
+<!-- ====================================================================== -->
+<!-- HERO PANORÁMICO EDITORIAL CON ONDA CURVA (ESTILO REFERENCIA + PALETA)  -->
+<!-- ====================================================================== -->
+<section class="relative overflow-hidden bg-[#1D0045] text-white pt-28 sm:pt-32 pb-36 sm:pb-44">
+    <!-- Fotografía Panorámica de Fondo + Degradado Royal Violet -->
+    <img src="{{ $heroPanoramic }}" alt="FitManager Pro Studio"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-40 fm-hero-bg pointer-events-none">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1D0045]/95 via-[#420093]/82 to-[#5B21B6]/55 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#1D0045]/85 via-transparent to-[#1D0045]/50 pointer-events-none"></div>
 
-        <div class="relative z-10 p-5 sm:p-8 lg:p-10 pb-16 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-8 space-y-4">
+    <!-- Halo decorativo sutil -->
+    <div class="absolute -right-24 top-16 w-96 h-96 rounded-full bg-brand-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute left-10 bottom-20 w-72 h-72 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Columna Izquierda: Titular Editorial + Botones -->
+            <div class="lg:col-span-7 space-y-5 fm-fade-up">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider text-white">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
                         <span class="w-2 h-2 rounded-full bg-accent"></span>
-                        Terminal de Recepción en Directo
+                        Bienvenidos a FitManager Pro Studio
                     </span>
-                    <span id="recep-live-clock" class="font-mono text-xs text-white/85 tabular-nums bg-black/20 px-2.5 py-1 rounded-full">--:--:--</span>
+                    <span id="recep-live-clock" class="font-mono text-xs text-white/90 tabular-nums bg-black/25 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">--:--:--</span>
                 </div>
 
                 <div>
-                    <h1 class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-tight text-white">
-                        Panel de Control &amp; Accesos
+                    <h1 class="font-headline text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06] text-white">
+                        Gestión Inteligente<br class="hidden sm:inline"> en Tiempo Real
                     </h1>
-                    <p class="text-xs sm:text-sm text-white/85 mt-2 max-w-xl leading-relaxed">
-                        Monitorización de asistencia de atletas, validación QR express, aforo en vivo y control de suscripciones en tiempo real.
+                    <p class="text-base sm:text-lg text-brand-100 font-medium mt-3">
+                        Para Recepción, Coaches y Atletas de Alto Rendimiento
+                    </p>
+                    <p class="text-xs sm:text-sm text-white/75 mt-2 max-w-xl leading-relaxed">
+                        Acércate a cualquier tarjeta interactiva para descubrir métricas en vivo y haz clic para entrar directamente al panel correspondiente.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <!-- Botones estilo referencia (Contorno blanco + Acción Principal Ámbar) -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
                     <button type="button" onclick="abrirModalKioskoQR('puerta')"
-                            class="fm-btn min-h-[46px] px-4 sm:px-5 py-2.5 rounded-xl bg-accent hover:bg-[#fbbf24] text-on-accent font-bold text-xs sm:text-sm flex items-center gap-2 shadow-amber-glow">
-                        <span class="material-symbols-outlined text-[19px]">qr_code_2</span>
-                        <span>Kiosko QR (Puerta, Registro &amp; Pagos)</span>
+                            class="fm-btn min-h-[48px] px-6 py-3 rounded-xl bg-accent hover:bg-[#fbbf24] text-on-accent font-bold text-sm inline-flex items-center gap-2 shadow-amber-glow">
+                        <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+                        <span>Kiosko QR en Vivo</span>
                     </button>
 
                     <button type="button" onclick="abrirModalValidadorQR()"
-                            class="fm-btn min-h-[46px] px-4 sm:px-5 py-2.5 rounded-xl bg-white text-brand-800 hover:bg-studio-surface-low font-bold text-xs sm:text-sm flex items-center gap-2 shadow-card">
-                        <span class="material-symbols-outlined text-[19px]">qr_code_scanner</span>
+                            class="fm-btn min-h-[48px] px-6 py-3 rounded-xl border-2 border-white/70 bg-white/10 hover:bg-white hover:text-brand-900 backdrop-blur-md text-white font-bold text-sm inline-flex items-center gap-2 transition">
+                        <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
                         <span>Validar QR Atleta</span>
                     </button>
 
-                    <a href="{{ route('membresias.index') }}"
-                       class="fm-btn min-h-[44px] px-4 py-2.5 rounded-xl border border-white/40 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[18px]">add</span>
-                        <span>Nueva Membresía</span>
-                    </a>
-
-                    <a href="{{ route('pagos.index') }}"
-                       class="fm-btn min-h-[44px] px-4 py-2.5 rounded-xl border border-white/40 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5">
-                        <span class="material-symbols-outlined text-[18px]">payments</span>
-                        <span>Cobro Rápido</span>
+                    <a href="#explorar-paneles"
+                       class="min-h-[48px] px-4 py-3 rounded-xl text-white/85 hover:text-white font-semibold text-sm inline-flex items-center gap-1.5 transition">
+                        <span>Explorar Paneles</span>
+                        <span class="material-symbols-outlined text-[18px]">south</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Retrato Editorial Studio -->
-            <div class="hidden lg:flex lg:col-span-4 justify-end">
-                <div class="relative w-64 h-64 rounded-2xl overflow-hidden border border-white/25 bg-brand-700 shadow-floating fm-float">
-                    <img src="{{ $coachStudio }}" alt="Recepción FitManager Pro Studio" class="w-full h-full object-cover object-top">
-                    <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#2B0063]/95 to-transparent flex items-center justify-between gap-2">
-                        <div>
-                            <span class="block text-xs font-bold text-white">Recepción Activa</span>
-                            <span class="font-mono text-[10px] text-white/80">FitCloud Sync 99.9%</span>
+            <!-- Columna Derecha: Retrato Editorial Destacado (Estilo Referencia) -->
+            <div class="hidden lg:flex lg:col-span-5 justify-end">
+                <div class="relative w-80 h-[360px] fm-float">
+                    <!-- Marco fotográfico editorial -->
+                    <div class="absolute inset-0 rounded-[28px] overflow-hidden border-2 border-white/25 shadow-floating bg-brand-900">
+                        <img src="{{ $coachHero }}" alt="Director FitManager Studio" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1D0045]/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-headline font-bold text-base text-white leading-tight">Terminal Recepción</p>
+                                <p class="font-mono text-[11px] text-brand-200">FitCloud Sync • 99.9% Live</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-mono text-[10px] font-bold">
+                                ACTIVO
+                            </span>
                         </div>
-                        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                    </div>
+
+                    <!-- Chip flotante lateral -->
+                    <div class="absolute -left-8 top-10 bg-white/95 backdrop-blur-md text-studio-ink px-3.5 py-2.5 rounded-2xl shadow-floating border border-white flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-studio-secondary-container text-brand-800 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">directions_run</span>
+                        </span>
+                        <div>
+                            <p class="font-mono text-[10px] uppercase font-bold text-studio-muted">Aforo Actual</p>
+                            <p class="font-headline font-bold text-base text-brand-800 tabular-nums leading-none mt-0.5">{{ $aforoActual }} / {{ $capacidadMaxima }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <svg class="absolute bottom-0 left-0 w-full h-8 sm:h-10 text-studio-surface pointer-events-none" viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <path d="M0,12 Q720,48 1440,12 L1440,48 L0,48 Z" fill="currentColor"></path>
-        </svg>
-    </section>
+    <!-- Onda Curva Inferior Asimétrica (Fiel al diseño de la referencia) -->
+    <svg class="absolute bottom-0 left-0 w-full h-16 sm:h-24 text-studio-surface pointer-events-none" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,45 Q540,125 1440,10 L1440,120 L0,120 Z" fill="currentColor"></path>
+    </svg>
+</section>
 
+<!-- ====================================================================== -->
+<!-- CONTENEDOR PRINCIPAL DE CONTENIDO                                      -->
+<!-- ====================================================================== -->
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
     @if(session('success'))
-        <div class="p-4 bg-success-container border border-success/30 text-on-success-container rounded-xl font-semibold flex items-center gap-3 text-xs sm:text-sm">
+        <div class="p-4 bg-success-container border border-success/30 text-on-success-container rounded-2xl font-semibold flex items-center gap-3 text-xs sm:text-sm shadow-card">
             <span class="material-symbols-outlined text-[20px] text-success">check_circle</span>
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
-    <!-- 4 TARJETAS KPI FLOTANTES SUPERPUESTAS (MATCHING REFERENCIA) -->
-    <section class="relative z-10 -mt-12 sm:-mt-14 px-1 sm:px-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 fm-stagger">
-            <!-- KPI 1 Destacada Royal Violet -->
-            <article class="rounded-2xl bg-gradient-to-br from-[#5B21B6] to-[#420093] text-white border border-brand-500 p-5 flex flex-col justify-between gap-4 shadow-glow transition-transform duration-200 hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-white/85">Atletas en Sala</span>
-                        <span class="material-symbols-outlined text-[20px] text-white/90">fitness_center</span>
-                    </div>
-                    <div class="flex items-baseline gap-1.5 mt-1.5">
-                        <span id="kpi-aforo-actual" class="font-headline text-3xl font-bold tabular-nums">{{ $aforoActual }}</span>
-                        <span class="font-mono text-xs text-white/80 tabular-nums">/ {{ $capacidadMaxima }} max</span>
-                    </div>
-                    <div class="flex items-center gap-2 mt-2.5">
-                        <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-                            <div id="kpi-aforo-bar" class="h-full bg-accent rounded-full transition-all duration-500" style="width: {{ max(2, $porcentajeAforo) }}%"></div>
+    <!-- ================================================================== -->
+    <!-- 4 TARJETAS ESCALONADAS 3D FLIP + SCALE SUPERPUESTAS AL HERO        -->
+    <!-- ================================================================== -->
+    <section class="relative z-20 -mt-28 sm:-mt-32" aria-label="Accesos principales interactivos">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+
+            <!-- TARJETA 1 (DESTACADA GRADIENTE ROYAL VIOLET — IGUAL QUE LA REFERENCIA) -->
+            <div onclick="abrirModalValidadorQR()" role="button" tabindex="0"
+                 class="fm-flip-card h-[310px] lg:translate-y-6">
+                <div class="fm-flip-inner">
+                    <!-- CARA FRONTAL: Imagen + Subtítulo + Indicador -->
+                    <div class="fm-flip-face fm-flip-front bg-gradient-to-br from-[#7C3AED] via-[#5B21B6] to-[#420093] text-white border border-brand-400/50 flex flex-col justify-between">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="{{ asset('img/modulos/qr_access.jpg') }}" alt="Atletas en Sala" class="w-full h-full object-cover opacity-80">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#5B21B6] via-[#5B21B6]/40 to-transparent"></div>
+                            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent"></span> En Vivo
+                            </span>
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]">360</span>
+                            </span>
                         </div>
-                        <span id="kpi-aforo-pct" class="font-mono text-[11px] font-bold tabular-nums">{{ $porcentajeAforo }}%</span>
+                        <div class="p-5 pt-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline text-xl font-bold leading-tight">Atletas en Sala</h3>
+                                <p class="text-xs text-white/85 mt-1">Control instantáneo de entradas y salidas QR.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                                <div class="flex items-baseline gap-1">
+                                    <span id="kpi-aforo-actual" class="font-headline text-2xl font-extrabold tabular-nums">{{ $aforoActual }}</span>
+                                    <span class="font-mono text-[11px] text-white/75">/ {{ $capacidadMaxima }}</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-accent">
+                                    Ver más <span class="material-symbols-outlined text-[15px]">flip</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <button type="button" onclick="abrirModalValidadorQR()"
-                        class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-brand-800 font-bold text-xs hover:bg-studio-surface-low transition">
-                    <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
-                    <span>Entrada rápida QR</span>
-                </button>
-            </article>
 
-            <!-- KPI 2 -->
-            <article class="fm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-studio-muted">Asistencias Hoy</span>
-                        <span class="material-symbols-outlined text-[20px] text-brand-600">bolt</span>
-                    </div>
-                    <span id="kpi-asistencias-hoy" class="font-headline text-3xl font-bold text-studio-ink tabular-nums mt-1.5 block">{{ $asistenciasHoy }}</span>
-                    <p class="text-xs text-studio-muted mt-1">Pases QR y registros validados durante la jornada.</p>
-                </div>
-                <a href="{{ route('asistencias.index') }}" class="self-start inline-flex items-center px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-xs hover:bg-brand-800 transition">
-                    Ver pases
-                </a>
-            </article>
+                    <!-- CARA TRASERA (AL ACERCAR SE AGRANDA Y VOLTEA) -->
+                    <div class="fm-flip-face fm-flip-back bg-gradient-to-br from-[#2E006B] via-[#420093] to-[#5B21B6] text-white border border-accent/50 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-accent font-bold">Aforo en Directo</span>
+                                <span class="material-symbols-outlined text-accent text-[22px]">qr_code_scanner</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold mt-2">Ocupación del Club</h3>
+                            <p class="text-xs text-white/80 mt-1.5 leading-relaxed">
+                                Valida pases QR con cámara o CI para registrar ingresos y salidas al instante.
+                            </p>
 
-            <!-- KPI 3 -->
-            <article class="fm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-studio-muted">Membresías Activas</span>
-                        <span class="material-symbols-outlined text-[20px] text-success">credit_card</span>
-                    </div>
-                    <span id="kpi-membresias-activas" class="font-headline text-3xl font-bold text-studio-ink tabular-nums mt-1.5 block">{{ $membresiasActivas }}</span>
-                    <p class="text-xs text-studio-muted mt-1">Suscripciones vigentes con acceso móvil y QR.</p>
-                </div>
-                <a href="{{ route('membresias.index') }}" class="self-start inline-flex items-center px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-xs hover:bg-brand-800 transition">
-                    Gestionar altas
-                </a>
-            </article>
+                            <div class="mt-4 bg-white/10 rounded-xl p-3 border border-white/15">
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-white/80">Capacidad usada</span>
+                                    <span id="kpi-aforo-pct" class="font-bold text-accent tabular-nums">{{ $porcentajeAforo }}%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-white/20 overflow-hidden">
+                                    <div id="kpi-aforo-bar" class="h-full bg-accent rounded-full transition-all duration-500" style="width: {{ max(4, $porcentajeAforo) }}%"></div>
+                                </div>
+                            </div>
+                        </div>
 
-            <!-- KPI 4 -->
-            <article class="fm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-studio-muted">Por Vencer (7 Días)</span>
-                        <span class="material-symbols-outlined text-[20px] text-warning">hourglass_top</span>
+                        <span class="fm-flip-cta w-full py-2.5 px-4 rounded-xl bg-white text-brand-900 font-bold text-xs flex items-center justify-center gap-1.5 shadow-card">
+                            <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+                            <span>Abrir Validador QR</span>
+                        </span>
                     </div>
-                    <span id="kpi-por-vencer" class="font-headline text-3xl font-bold text-studio-ink tabular-nums mt-1.5 block">{{ $membresiasPorVencer }}</span>
-                    <p class="text-xs text-studio-muted mt-1">Atletas próximos a renovar plan esta semana.</p>
                 </div>
-                <a href="{{ route('pagos.index') }}" class="self-start inline-flex items-center px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-xs hover:bg-brand-800 transition">
-                    Cobrar ahora
-                </a>
-            </article>
+            </div>
+
+            <!-- TARJETA 2 (BLANCA EDITORIAL — CONTROL DE AFORO) -->
+            <a href="{{ route('asistencias.index') }}" class="fm-flip-card h-[310px] lg:translate-y-2">
+                <div class="fm-flip-inner">
+                    <!-- FRENTE -->
+                    <div class="fm-flip-face fm-flip-front bg-white border border-studio-outline/70 flex flex-col justify-between">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="{{ asset('img/modulos/aforo.jpg') }}" alt="Control de Aforo" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-brand-800 font-mono text-[10px] font-bold shadow-sm">
+                                HOY: <span id="kpi-asistencias-hoy">{{ $asistenciasHoy }}</span>
+                            </span>
+                        </div>
+                        <div class="p-5 pt-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline text-xl font-bold text-brand-900 leading-tight">Control de Aforo</h3>
+                                <p class="text-xs text-studio-muted mt-1">Historial diario de asistencias y salidas.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-studio-outline/50">
+                                <span class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-[11px]">Ver Más</span>
+                                <span class="material-symbols-outlined text-brand-500 text-[18px]">flip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVERSO -->
+                    <div class="fm-flip-face fm-flip-back bg-gradient-to-br from-[#420093] to-[#5B21B6] text-white p-5 flex flex-col justify-between border border-brand-400/60">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-brand-200 font-bold">Panel Asistencias</span>
+                                <span class="material-symbols-outlined text-accent text-[22px]">schedule</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold mt-2">Registro de Accesos</h3>
+                            <p class="text-xs text-white/85 mt-2 leading-relaxed">
+                                Consulta todos los pases QR validados hoy, filtra atletas en sala y marca salidas con un solo clic.
+                            </p>
+                            <div class="mt-4 flex items-center gap-2 text-xs font-mono bg-white/10 px-3 py-2 rounded-xl border border-white/15">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>{{ $asistenciasHoy }} pases registrados hoy</span>
+                            </div>
+                        </div>
+                        <span class="fm-flip-cta w-full py-2.5 px-4 rounded-xl bg-accent text-on-accent font-bold text-xs flex items-center justify-center gap-1.5">
+                            <span>Entrar al Panel</span>
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 3 (BLANCA EDITORIAL — MEMBRESÍAS) -->
+            <a href="{{ route('membresias.index') }}" class="fm-flip-card h-[310px] lg:-translate-y-2">
+                <div class="fm-flip-inner">
+                    <!-- FRENTE -->
+                    <div class="fm-flip-face fm-flip-front bg-white border border-studio-outline/70 flex flex-col justify-between">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="{{ asset('img/modulos/membresias.jpg') }}" alt="Membresías Activas" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-[10px] font-bold shadow-sm">
+                                ACTIVAS: <span id="kpi-membresias-activas">{{ $membresiasActivas }}</span>
+                            </span>
+                        </div>
+                        <div class="p-5 pt-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline text-xl font-bold text-brand-900 leading-tight">Membresías</h3>
+                                <p class="text-xs text-studio-muted mt-1">Altas, renovaciones y vigencias de socios.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-studio-outline/50">
+                                <span class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-[11px]">Ver Más</span>
+                                <span class="material-symbols-outlined text-brand-500 text-[18px]">flip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVERSO -->
+                    <div class="fm-flip-face fm-flip-back bg-gradient-to-br from-[#420093] to-[#5B21B6] text-white p-5 flex flex-col justify-between border border-brand-400/60">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-brand-200 font-bold">Panel Suscripciones</span>
+                                <span class="material-symbols-outlined text-accent text-[22px]">credit_card</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold mt-2">Gestión de Socios</h3>
+                            <p class="text-xs text-white/85 mt-2 leading-relaxed">
+                                Activa nuevos planes, renueva membresías vencidas y sincroniza accesos móviles QR automáticamente.
+                            </p>
+                            <div class="mt-4 flex items-center gap-2 text-xs font-mono bg-white/10 px-3 py-2 rounded-xl border border-white/15">
+                                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                                <span>{{ $membresiasActivas }} suscripciones vigentes</span>
+                            </div>
+                        </div>
+                        <span class="fm-flip-cta w-full py-2.5 px-4 rounded-xl bg-accent text-on-accent font-bold text-xs flex items-center justify-center gap-1.5">
+                            <span>Entrar a Membresías</span>
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 4 (BLANCA EDITORIAL — PAGOS & FINANZAS) -->
+            <a href="{{ route('pagos.index') }}" class="fm-flip-card h-[310px] lg:-translate-y-6">
+                <div class="fm-flip-inner">
+                    <!-- FRENTE -->
+                    <div class="fm-flip-face fm-flip-front bg-white border border-studio-outline/70 flex flex-col justify-between">
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="{{ asset('img/modulos/pagos.jpg') }}" alt="Pagos y Finanzas" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-mono text-[10px] font-bold shadow-sm">
+                                POR VENCER: <span id="kpi-por-vencer">{{ $membresiasPorVencer }}</span>
+                            </span>
+                        </div>
+                        <div class="p-5 pt-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline text-xl font-bold text-brand-900 leading-tight">Pagos &amp; Caja</h3>
+                                <p class="text-xs text-studio-muted mt-1">Cobros rápidos, QR y recibos acreditados.</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-studio-outline/50">
+                                <span class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-bold text-[11px]">Ver Más</span>
+                                <span class="material-symbols-outlined text-brand-500 text-[18px]">flip</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVERSO -->
+                    <div class="fm-flip-face fm-flip-back bg-gradient-to-br from-[#420093] to-[#5B21B6] text-white p-5 flex flex-col justify-between border border-brand-400/60">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-brand-200 font-bold">Panel Finanzas</span>
+                                <span class="material-symbols-outlined text-accent text-[22px]">payments</span>
+                            </div>
+                            <h3 class="font-headline text-xl font-bold mt-2">Cobros &amp; Renovación</h3>
+                            <p class="text-xs text-white/85 mt-2 leading-relaxed">
+                                Registra pagos en efectivo, tarjeta o QR y da seguimiento a los atletas próximos a vencer esta semana.
+                            </p>
+                            <div class="mt-4 flex items-center gap-2 text-xs font-mono bg-white/10 px-3 py-2 rounded-xl border border-white/15">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                <span>{{ $membresiasPorVencer }} renovaciones próximas</span>
+                            </div>
+                        </div>
+                        <span class="fm-flip-cta w-full py-2.5 px-4 rounded-xl bg-accent text-on-accent font-bold text-xs flex items-center justify-center gap-1.5">
+                            <span>Entrar a Finanzas</span>
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
         </div>
     </section>
 
-    <!-- TABLA INTERACTIVA DE ACCESOS EN TIEMPO REAL CON BUSCADOR Y FILTROS -->
-    <section class="bg-white rounded-2xl border border-studio-outline/80 shadow-card overflow-hidden">
+    <!-- ================================================================== -->
+    <!-- GALERÍA INTERACTIVA DE PANELES (TARJETAS 3D FLIP + ZOOM CON FOTOS) -->
+    <!-- ================================================================== -->
+    <section id="explorar-paneles" class="space-y-6 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-brand-700 bg-studio-secondary-container px-3 py-1 rounded-full">
+                    <span class="material-symbols-outlined text-[14px]">touch_app</span>
+                    Experiencia Interactiva 3D
+                </span>
+                <h2 class="font-headline text-2xl sm:text-3xl font-extrabold text-studio-ink mt-2">
+                    Explora los Paneles de FitManager
+                </h2>
+                <p class="text-xs sm:text-sm text-studio-muted mt-1">
+                    Pasa el cursor sobre cualquier tarjeta para voltearla y descubrir más detalles; haz clic para entrar al panel.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($modulosInteractivos as $mod)
+                <a href="{{ $mod['url'] }}" class="fm-flip-card h-[270px]">
+                    <div class="fm-flip-inner">
+                        <!-- CARA FRONTAL CON FOTO FULL + SUBTÍTULO -->
+                        <div class="fm-flip-face fm-flip-front bg-brand-950 text-white border border-studio-outline/50">
+                            <img src="{{ $mod['img'] }}" alt="{{ $mod['title'] }}" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1D0045]/95 via-[#420093]/45 to-transparent"></div>
+
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                                    {{ $mod['badge'] }}
+                                </span>
+                                <span class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-accent">
+                                    <span class="material-symbols-outlined text-[20px]">{{ $mod['icon'] }}</span>
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 inset-x-4">
+                                <h3 class="font-headline text-xl font-bold text-white leading-tight">{{ $mod['title'] }}</h3>
+                                <p class="text-xs text-brand-100 mt-1">{{ $mod['subtitle'] }}</p>
+                                <div class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-accent">
+                                    <span>Acerca para voltear</span>
+                                    <span class="material-symbols-outlined text-[15px]">360</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARA TRASERA CON INFORMACIÓN DETALLADA + ACCESO AL PANEL -->
+                        <div class="fm-flip-face fm-flip-back bg-white border-2 border-brand-500 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 text-white flex items-center justify-center shadow-glow">
+                                        <span class="material-symbols-outlined text-[22px]">{{ $mod['icon'] }}</span>
+                                    </span>
+                                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-studio-secondary-container text-brand-800">
+                                        {{ $mod['badge'] }}
+                                    </span>
+                                </div>
+                                <h3 class="font-headline text-xl font-bold text-brand-900 mt-3.5">{{ $mod['title'] }}</h3>
+                                <p class="text-xs text-studio-muted mt-2 leading-relaxed">
+                                    {{ $mod['desc'] }}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-studio-outline/60 flex items-center justify-between">
+                                <span class="text-[11px] font-semibold text-brand-700">Clic para abrir</span>
+                                <span class="fm-flip-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-bold text-xs shadow-glow">
+                                    <span>{{ $mod['cta'] }}</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TABLA INTERACTIVA DE ACCESOS EN TIEMPO REAL                        -->
+    <!-- ================================================================== -->
+    <section class="bg-white rounded-3xl border border-studio-outline/80 shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-studio-outline/60 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -179,18 +493,17 @@
                     </div>
                     <p class="text-xs text-studio-muted mt-0.5">Control de entrada mediante lectura QR móvil y registros en sala</p>
                 </div>
-                <a href="{{ route('asistencias.index') }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-studio-outline hover:bg-studio-surface-low text-xs font-bold text-brand-700 transition">
+                <a href="{{ route('asistencias.index') }}" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-studio-outline hover:bg-studio-surface-low text-xs font-bold text-brand-700 transition">
                     <span>Ver Registro Completo</span>
                     <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </a>
             </div>
 
-            <!-- Buscador + Filter Chips (Referencia) -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="relative flex-1 min-w-[220px] max-w-md">
                     <span class="material-symbols-outlined text-[18px] text-studio-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
                     <input id="recep-search-input" type="search" oninput="filtrarTablaAccesos()" placeholder="Filtrar por atleta, CI o plan..."
-                           class="w-full pl-9 pr-4 py-2 rounded-xl bg-studio-surface-low border border-studio-outline/70 text-sm focus:bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+                           class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-studio-surface-low border border-studio-outline/70 text-sm focus:bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
                 </div>
 
                 <div class="inline-flex items-center p-1 rounded-xl bg-studio-surface-low border border-studio-outline/70">
@@ -277,7 +590,7 @@
     </section>
 
     <!-- Monitoreo en Vivo de Ejercicios -->
-    <section class="bg-white rounded-2xl border border-studio-outline/80 shadow-card overflow-hidden">
+    <section class="bg-white rounded-3xl border border-studio-outline/80 shadow-card overflow-hidden">
         <div class="p-5 sm:p-6 border-b border-studio-outline/60 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="font-headline text-lg font-bold text-studio-ink">Actividad de Ejercicios en Vivo</h2>
@@ -292,7 +605,7 @@
         <div class="p-5">
             <div id="live-workouts-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 @forelse($entrenamientosEnVivo ?? [] as $ent)
-                    <div class="p-4 rounded-xl border border-studio-outline/70 bg-studio-surface hover:bg-white hover:border-brand-400 transition">
+                    <div class="p-4 rounded-2xl border border-studio-outline/70 bg-studio-surface hover:bg-white hover:border-brand-400 transition">
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="font-bold text-studio-ink text-xs truncate">{{ $ent->usuario->nombre ?? 'Atleta' }} {{ $ent->usuario->apellido ?? '' }}</span>
                             <span class="font-mono text-[10px] font-bold text-success bg-success-container px-2 py-0.5 rounded-full">{{ $ent->updated_at->format('H:i') }}</span>
@@ -401,7 +714,6 @@
             </button>
         </div>
 
-        <!-- Cámara Lectora Recepción -->
         <div class="rounded-xl bg-[#1D1A23] p-3 mb-4 text-center">
             <div id="recep-qr-reader" class="w-full max-w-xs mx-auto rounded-lg overflow-hidden"></div>
             <div id="recep-camera-cta" class="py-4 space-y-2">
@@ -414,7 +726,6 @@
             </div>
         </div>
 
-        <!-- Entrada Manual Token o CI -->
         <form id="form-validar-qr" onsubmit="enviarValidacionQR(event)" class="flex gap-2">
             <input type="text" id="input-validar-token" required placeholder="Pega token QR o escribe CI del atleta..."
                    class="flex-1 px-4 py-3 rounded-xl border border-studio-outline bg-studio-surface font-mono text-xs font-semibold focus:bg-white focus:border-brand-600">
@@ -424,7 +735,6 @@
             </button>
         </form>
 
-        <!-- Resultado de Validación -->
         <div id="resultado-validacion-qr" class="hidden mt-4 p-4 rounded-xl border text-xs"></div>
     </div>
 </div>
@@ -451,7 +761,6 @@
     setInterval(updateRecepClock, 1000);
     updateRecepClock();
 
-    // Filtros en tabla de accesos
     function setFiltroAccesos(filtro) {
         filtroAccesosActual = filtro;
         document.querySelectorAll('.acc-filter-btn').forEach((btn) => {
@@ -472,7 +781,6 @@
         });
     }
 
-    // Kiosko QR (Puerta / Registro / Pago)
     function abrirModalKioskoQR(tipo = 'puerta') {
         document.getElementById('modal-kiosko-qr').classList.remove('hidden');
         cambiarTipoQR(tipo);
@@ -514,7 +822,6 @@
         document.getElementById('kiosko-link-probar').href = url;
     }
 
-    // Validador QR Recepción
     function abrirModalValidadorQR() {
         document.getElementById('modal-validador-qr').classList.remove('hidden');
         document.getElementById('resultado-validacion-qr').classList.add('hidden');
@@ -611,12 +918,18 @@
             const res = await fetch(estadoRecepUrl, { headers: { 'Accept': 'application/json' } });
             const d = await res.json();
             if (!d.success) return;
-            document.getElementById('kpi-aforo-actual').textContent = d.aforo_actual;
-            document.getElementById('kpi-aforo-pct').textContent = `${d.porcentaje_aforo}%`;
-            document.getElementById('kpi-aforo-bar').style.width = `${Math.max(2, d.porcentaje_aforo)}%`;
-            document.getElementById('kpi-asistencias-hoy').textContent = d.asistencias_hoy;
-            document.getElementById('kpi-membresias-activas').textContent = d.membresias_activas;
-            document.getElementById('kpi-por-vencer').textContent = d.membresias_por_vencer;
+            const aforo = document.getElementById('kpi-aforo-actual');
+            const pct = document.getElementById('kpi-aforo-pct');
+            const bar = document.getElementById('kpi-aforo-bar');
+            const hoy = document.getElementById('kpi-asistencias-hoy');
+            const act = document.getElementById('kpi-membresias-activas');
+            const ven = document.getElementById('kpi-por-vencer');
+            if (aforo) aforo.textContent = d.aforo_actual;
+            if (pct) pct.textContent = `${d.porcentaje_aforo}%`;
+            if (bar) bar.style.width = `${Math.max(4, d.porcentaje_aforo)}%`;
+            if (hoy) hoy.textContent = d.asistencias_hoy;
+            if (act) act.textContent = d.membresias_activas;
+            if (ven) ven.textContent = d.membresias_por_vencer;
         } catch (e) {}
     }
 
@@ -632,7 +945,7 @@
                 return;
             }
             container.innerHTML = data.entrenamientos.map((e) => `
-                <div class="p-4 rounded-xl border border-studio-outline/70 bg-studio-surface hover:bg-white hover:border-brand-400 transition">
+                <div class="p-4 rounded-2xl border border-studio-outline/70 bg-studio-surface hover:bg-white hover:border-brand-400 transition">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="font-bold text-studio-ink text-xs truncate">${e.atleta}</span>
                         <span class="font-mono text-[10px] font-bold text-success bg-success-container px-2 py-0.5 rounded-full">${e.hora}</span>
