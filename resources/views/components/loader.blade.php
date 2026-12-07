@@ -66,27 +66,27 @@
 
     @keyframes cobra-pulse-spin {
         0% {
-            transform: scale(1) rotate(0deg);
+            transform: perspective(600px) scale(1) rotateY(0deg);
             filter: drop-shadow(0 0 8px rgba(126, 34, 206, 0.35));
         }
         20% {
-            transform: scale(1.09) rotate(0deg);
+            transform: perspective(600px) scale(1.09) rotateY(0deg);
             filter: drop-shadow(0 0 24px rgba(138, 43, 226, 0.9));
         }
         40% {
-            transform: scale(1) rotate(0deg);
+            transform: perspective(600px) scale(1) rotateY(0deg);
             filter: drop-shadow(0 0 10px rgba(126, 34, 206, 0.45));
         }
         72% {
-            transform: scale(1.06) rotate(360deg);
+            transform: perspective(600px) scale(1.06) rotateY(360deg);
             filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.95));
         }
         86% {
-            transform: scale(1.08) rotate(360deg);
+            transform: perspective(600px) scale(1.08) rotateY(360deg);
             filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.8));
         }
         100% {
-            transform: scale(1) rotate(360deg);
+            transform: perspective(600px) scale(1) rotateY(360deg);
             filter: drop-shadow(0 0 8px rgba(126, 34, 206, 0.35));
         }
     }
