@@ -1,424 +1,752 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full">
+<html lang="es" class="h-full scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'FitManager' }} - Next-Gen Fitness Management</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#420093">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'FitManager' }} — FitManager Pro Studio</title>
+
+    <!-- Google Fonts: Outfit (Headlines), Geist (UI Body), Geist Mono (Tabular Metrics) & Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN con configuración personalizada -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN con Design System FitManager Pro Studio -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Geist"', 'system-ui', 'sans-serif'],
+                        headline: ['"Outfit"', 'sans-serif'],
+                        body: ['"Geist"', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'monospace'],
                     },
                     colors: {
+                        accent: '#F59E0B',
+                        'on-accent': '#1D1A23',
+                        success: '#0D6E4F',
+                        'success-container': '#C8EAD7',
+                        'on-success-container': '#003826',
+                        warning: '#855300',
+                        'warning-container': '#FFEEDE',
+                        'on-warning-container': '#472A00',
+                        studio: {
+                            primary: '#5B21B6',
+                            container: '#420093',
+                            secondary: '#68548F',
+                            'secondary-container': '#EBDDFF',
+                            surface: '#F8F6FC',
+                            'surface-low': '#F6EEFB',
+                            'surface-high': '#EDE5F2',
+                            ink: '#1D1A23',
+                            muted: '#4A4453',
+                            outline: '#CCC3D6',
+                            error: '#BA1A1A',
+                            'error-container': '#FFDAD6',
+                        },
                         brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            300: '#c4b5fd',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                            950: '#2e1065',
+                            50: '#F6EEFB',
+                            100: '#EBDDFF',
+                            200: '#D3BBFF',
+                            300: '#B794F4',
+                            400: '#9F67FA',
+                            500: '#7C3AED',
+                            600: '#5B21B6',
+                            700: '#4F18A5',
+                            800: '#420093',
+                            900: '#2E006B',
+                            950: '#1D0045',
                         }
                     },
                     boxShadow: {
-                        'glow': '0 10px 25px -5px rgba(124, 58, 237, 0.25), 0 8px 10px -6px rgba(124, 58, 237, 0.2)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
-                        'floating': '0 20px 35px -10px rgba(124, 58, 237, 0.15)',
+                        'glow': '0 10px 26px -6px rgba(91, 33, 182, 0.34), 0 4px 10px -4px rgba(91, 33, 182, 0.22)',
+                        'amber-glow': '0 10px 24px -6px rgba(245, 158, 11, 0.42)',
+                        'card': '0 2px 10px -2px rgba(29, 26, 35, 0.05), 0 1px 3px rgba(29, 26, 35, 0.04)',
+                        'floating': '0 18px 36px -12px rgba(66, 0, 147, 0.18), 0 4px 12px -4px rgba(29, 26, 35, 0.06)',
                     }
                 }
             }
         }
     </script>
+
     <style>
+        :root {
+            --studio-primary: #5B21B6;
+            --studio-deep: #420093;
+            --studio-accent: #F59E0B;
+            --studio-surface: #F8F6FC;
+            --studio-ink: #1D1A23;
+            --studio-outline: #DDD4E8;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #faf8ff;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.07) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.05) 0px, transparent 50%);
+            font-family: 'Geist', system-ui, -apple-system, sans-serif;
+            background-color: var(--studio-surface);
+            color: var(--studio-ink);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(91, 33, 182, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
             background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Scrollbar refinado */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            line-height: 1;
+            user-select: none;
         }
-        ::-webkit-scrollbar-track {
-            background: rgba(241, 245, 249, 0.5);
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
         }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(167, 139, 250, 0.4);
+
+        /* Scrollbar estilizado */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(104, 84, 143, 0.28); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(91, 33, 182, 0.55); }
+
+        /* Tarjetas interactivas con micro-animación fluida (GPU-accelerated) */
+        .fm-card {
+            background: #FFFFFF;
+            border: 1px solid #E4DCEB;
+            transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                        border-color 180ms ease-out;
+            will-change: transform;
+        }
+        .fm-card:hover {
+            transform: translateY(-4px);
+            border-color: #C7B2EA;
+            box-shadow: 0 18px 34px -12px rgba(66, 0, 147, 0.16), 0 4px 12px -4px rgba(29, 26, 35, 0.06);
+        }
+        .fm-card:active {
+            transform: translateY(-1px) scale(0.992);
+        }
+
+        /* Botones con barrido de brillo al hover y respuesta táctil móvil */
+        .fm-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 200ms ease-out,
+                        background-color 160ms ease-out;
+            will-change: transform;
+        }
+        .fm-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+            transform: translateX(-120%);
+            transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+            pointer-events: none;
+        }
+        .fm-btn:hover::after {
+            transform: translateX(120%);
+        }
+        .fm-btn:hover {
+            transform: translateY(-2px);
+        }
+        .fm-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* Animación de entrada escalonada para tarjetas y secciones */
+        @keyframes fmFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fm-fade-up {
+            animation: fmFadeUp 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .fm-stagger > * {
+            animation: fmFadeUp 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .fm-stagger > *:nth-child(1) { animation-delay: 40ms; }
+        .fm-stagger > *:nth-child(2) { animation-delay: 90ms; }
+        .fm-stagger > *:nth-child(3) { animation-delay: 140ms; }
+        .fm-stagger > *:nth-child(4) { animation-delay: 190ms; }
+        .fm-stagger > *:nth-child(5) { animation-delay: 240ms; }
+        .fm-stagger > *:nth-child(6) { animation-delay: 290ms; }
+
+        /* Movimiento Ken Burns sutil para fondos fotográficos */
+        @keyframes fmHeroZoom {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            50% { transform: scale(1.06) translate3d(-0.8%, -0.6%, 0); }
+            100% { transform: scale(1) translate3d(0, 0, 0); }
+        }
+        .fm-hero-bg {
+            animation: fmHeroZoom 22s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Flotación suave para badges y retratos destacados */
+        @keyframes fmFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .fm-float {
+            animation: fmFloat 4.5s ease-in-out infinite;
+        }
+
+        /* Línea láser animada para QR */
+        @keyframes fmScanLaser {
+            0%, 100% { top: 8%; opacity: 0.7; }
+            50% { top: 88%; opacity: 1; }
+        }
+        .fm-qr-laser {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            height: 2.5px;
+            background: linear-gradient(90deg, transparent, #F59E0B, #5B21B6, #F59E0B, transparent);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.85);
             border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(124, 58, 237, 0.6);
-        }
-
-        /* Glassmorphism utility */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: fmScanLaser 2.6s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        /* Pulso radial suave en indicadores en vivo */
+        @keyframes fmPulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 110, 79, 0.45); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(13, 110, 79, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 110, 79, 0); }
+        }
+        .fm-pulse-live {
+            animation: fmPulseRing 2.2s infinite;
         }
 
-        /* Gradientes sutiles y animación */
-        .gradient-purple-hero {
-            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #4f46e5 100%);
+        /* Glassmorfismo limpio para headers y barra móvil inferior */
+        .fm-glass-bar {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
         }
 
-        .gradient-accent {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+        /* Safe area padding para notch / barra gestual en iPhone & Android */
+        .pb-safe {
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+        }
+
+        /* Accesibilidad: respetar preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            .fm-card, .fm-btn, .fm-fade-up, .fm-stagger > *, .fm-hero-bg, .fm-float, .fm-qr-laser, .fm-pulse-live {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+            }
         }
     </style>
+    @stack('styles')
 </head>
-<body class="h-full flex overflow-hidden text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
-    
-    <!-- Sidebar Navegación Lateral -->
-    <aside class="w-72 bg-white/90 backdrop-blur-xl border-r border-slate-100 flex flex-col hidden lg:flex shrink-0 z-30 transition-all duration-300">
-        <!-- Logo Branding Dinámico -->
-        <div class="h-24 px-8 flex items-center justify-between border-b border-slate-100/80">
+<body class="h-full flex overflow-hidden text-studio-ink antialiased selection:bg-studio-secondary-container selection:text-brand-800">
+    @php
+        $rol = auth()->check() ? strtoupper(auth()->user()->rol->nombre_rol ?? '') : '';
+        $isCliente = $rol === 'CLIENTE';
+        $isStaff = in_array($rol, ['RECEPCION', 'RECEPCIONISTA', 'ADMIN', 'ADMINISTRADOR'], true);
+        $currentRoute = request()->route()?->getName() ?? '';
+
+        $userAvatar = null;
+        if (auth()->check()) {
+            if (file_exists(public_path('img/usuarios/' . auth()->id() . '.jpg'))) {
+                $userAvatar = asset('img/usuarios/' . auth()->id() . '.jpg');
+            } elseif (file_exists(public_path('img/usuarios/' . auth()->id() . '.png'))) {
+                $userAvatar = asset('img/usuarios/' . auth()->id() . '.png');
+            } elseif (file_exists(public_path('img/usuarios/avatar.jpg'))) {
+                $userAvatar = asset('img/usuarios/avatar.jpg');
+            }
+        }
+
+        $logoUrl = null;
+        if (file_exists(public_path('img/branding/logo.png'))) {
+            $logoUrl = asset('img/branding/logo.png');
+        } elseif (file_exists(public_path('img/branding/logo.svg'))) {
+            $logoUrl = asset('img/branding/logo.svg');
+        }
+    @endphp
+
+    <!-- Sidebar Navegación Lateral Desktop (FitManager Pro Studio Rail 256px) -->
+    <aside class="w-64 bg-white border-r border-studio-outline/70 hidden lg:flex flex-col shrink-0 z-30">
+        <!-- Brand Header -->
+        <div class="h-20 px-6 flex items-center border-b border-studio-outline/50">
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                @if(file_exists(public_path('img/branding/logo.png')))
-                    <img src="{{ asset('img/branding/logo.png') }}" alt="Logo" class="w-11 h-11 object-contain rounded-2xl shadow-glow group-hover:scale-105 transition duration-300">
-                @elseif(file_exists(public_path('img/branding/logo.svg')))
-                    <img src="{{ asset('img/branding/logo.svg') }}" alt="Logo" class="w-11 h-11 object-contain rounded-2xl shadow-glow group-hover:scale-105 transition duration-300">
+                @if($logoUrl)
+                    <div class="w-10 h-10 rounded-xl bg-studio-surface-low border border-studio-outline/60 p-1.5 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:border-brand-400 transition duration-200">
+                        <img src="{{ $logoUrl }}" alt="FitManager Logo" class="w-full h-full object-contain">
+                    </div>
                 @else
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-700 via-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-800 to-brand-500 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition duration-200">
+                        <span class="material-symbols-outlined text-[22px]">bolt</span>
                     </div>
                 @endif
                 <div>
-                    <div class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-700 to-indigo-600 bg-clip-text text-transparent">
-                        FitManager
-                    </div>
-                    <span class="text-[10px] tracking-widest uppercase font-bold text-slate-400 block -mt-1">Pro Studio</span>
+                    <div class="font-headline text-lg font-bold tracking-tight text-brand-800 leading-none">FitManager</div>
+                    <span class="font-mono text-[10px] tracking-[0.16em] uppercase font-semibold text-studio-muted mt-0.5 block">Pro Studio</span>
                 </div>
             </a>
         </div>
 
-        <!-- Links del Menú -->
-        <div class="px-5 py-6 space-y-1.5 flex-1 overflow-y-auto">
+        <!-- Enlaces del Menú -->
+        <nav class="px-3.5 py-5 space-y-1 flex-1 overflow-y-auto" aria-label="Navegación lateral">
             @if(auth()->check())
-                @php 
-                    $rol = strtoupper(auth()->user()->rol->nombre_rol ?? ''); 
-                    $currentRoute = request()->route()->getName();
-                    $userAvatar = null;
-                    if(file_exists(public_path('img/usuarios/' . auth()->id() . '.jpg'))) {
-                        $userAvatar = asset('img/usuarios/' . auth()->id() . '.jpg');
-                    } elseif(file_exists(public_path('img/usuarios/' . auth()->id() . '.png'))) {
-                        $userAvatar = asset('img/usuarios/' . auth()->id() . '.png');
-                    } elseif(file_exists(public_path('img/usuarios/avatar.jpg'))) {
-                        $userAvatar = asset('img/usuarios/avatar.jpg');
-                    }
-                @endphp
-                
-                <div class="px-3 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
+                <div class="px-3 pb-1.5 text-[10px] font-bold tracking-[0.12em] text-studio-muted/80 uppercase">
                     Menú Principal
                 </div>
 
-                @if($rol === 'CLIENTE')
-                    <a href="{{ route('cliente.dashboard') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ $currentRoute === 'cliente.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ $currentRoute === 'cliente.dashboard' ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-                        </div>
-                        <span>Pase QR & Acceso</span>
+                @if($isCliente)
+                    <a href="{{ route('cliente.dashboard') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ $currentRoute === 'cliente.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+                        <span>Mi Portal &amp; Pase QR</span>
+                    </a>
+                    <a href="{{ route('cliente.dashboard') }}#seccion-membresia"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] text-studio-muted hover:bg-studio-surface-low hover:text-brand-700 transition-all duration-150">
+                        <span class="material-symbols-outlined text-[20px]">card_membership</span>
+                        <span>Mi Membresía &amp; Planes</span>
+                    </a>
+                    <a href="{{ route('cliente.dashboard') }}#seccion-rutina"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] text-studio-muted hover:bg-studio-surface-low hover:text-brand-700 transition-all duration-150">
+                        <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+                        <span>Entrenamiento Hoy</span>
                     </a>
                 @endif
-                
-                @if(in_array($rol, ['RECEPCION', 'RECEPCIONISTA', 'ADMIN', 'ADMINISTRADOR']))
-                    <a href="{{ route('recepcion.dashboard') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ $currentRoute === 'recepcion.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ $currentRoute === 'recepcion.dashboard' ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                        </div>
-                        <span>Kiosko & Recepción</span>
+
+                @if($isStaff)
+                    <a href="{{ route('recepcion.dashboard') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ $currentRoute === 'recepcion.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">space_dashboard</span>
+                        <span>Kiosko &amp; Recepción</span>
                     </a>
 
-                    <a href="{{ route('asistencias.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'asistencias') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'asistencias') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
+                    <a href="{{ route('asistencias.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'asistencias') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">schedule</span>
                         <span>Control de Aforo</span>
                     </a>
 
-                    <a href="{{ route('membresias.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'membresias') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'membresias') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                        </div>
+                    <a href="{{ route('membresias.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'membresias') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">credit_card</span>
                         <span>Membresías</span>
                     </a>
 
-                    <a href="{{ route('casilleros.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'casilleros') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'casilleros') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        </div>
+                    <a href="{{ route('casilleros.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'casilleros') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
                         <span>Casilleros Inteligentes</span>
                     </a>
 
-                    <a href="{{ route('pagos.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'pagos') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'pagos') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                        </div>
-                        <span>Pagos & Finanzas</span>
+                    <a href="{{ route('pagos.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'pagos') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">payments</span>
+                        <span>Pagos &amp; Finanzas</span>
                     </a>
 
-                    <div class="pt-5 px-3 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                        Gestión & Equipamiento
+                    <div class="pt-4 px-3 pb-1.5 text-[10px] font-bold tracking-[0.12em] text-studio-muted/80 uppercase">
+                        Gestión &amp; Equipamiento
                     </div>
 
-                    <a href="{{ route('maquinas.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'maquinas') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'maquinas') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        </div>
-                        <span>Máquinas & Biomecánica</span>
+                    <a href="{{ route('maquinas.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'maquinas') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">settings</span>
+                        <span>Máquinas &amp; Biomecánica</span>
                     </a>
 
-                    <a href="{{ route('planes.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'planes') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'planes') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
-                        </div>
-                        <span>Planes & Tarifas</span>
+                    <a href="{{ route('planes.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'planes') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">sell</span>
+                        <span>Planes &amp; Tarifas</span>
                     </a>
 
-                    <a href="{{ route('usuarios.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'usuarios') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'usuarios') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        </div>
-                        <span>Atletas & Personal</span>
+                    <a href="{{ route('usuarios.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'usuarios') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">group</span>
+                        <span>Atletas &amp; Personal</span>
                     </a>
                 @endif
 
-
-                <div class="pt-5 px-3 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                    Entrenamiento & Rendimiento
+                <div class="pt-4 px-3 pb-1.5 text-[10px] font-bold tracking-[0.12em] text-studio-muted/80 uppercase">
+                    Entrenamiento &amp; IA
                 </div>
 
-                @if(in_array($rol, ['RECEPCION', 'RECEPCIONISTA', 'ADMIN', 'ADMINISTRADOR']))
-                    <a href="{{ route('evaluaciones.index') }}" 
-                       class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'evaluaciones') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'evaluaciones') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                        </div>
-                        <span>Biometría & Evaluaciones</span>
+                @if($isStaff)
+                    <a href="{{ route('evaluaciones.index') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'evaluaciones') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                        <span class="material-symbols-outlined text-[20px]">monitoring</span>
+                        <span>Biometría &amp; Evaluaciones</span>
                     </a>
                 @endif
 
-                <a href="{{ route('rutinas.index') }}" 
-                   class="flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition-all duration-200 {{ str_starts_with($currentRoute ?? '', 'rutinas') ? 'bg-brand-600 text-white shadow-glow' : 'text-slate-600 hover:bg-brand-50 hover:text-brand-700' }}">
-                    <div class="w-8 h-8 rounded-xl flex items-center justify-center {{ str_starts_with($currentRoute ?? '', 'rutinas') ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-600' }}">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    </div>
-                    <span>Rutinas & Motor IA</span>
+                <a href="{{ route('rutinas.index') }}"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-[13px] transition-all duration-150 {{ str_starts_with($currentRoute, 'rutinas') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted hover:bg-studio-surface-low hover:text-brand-700' }}">
+                    <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                    <span>Rutinas &amp; Motor IA</span>
                 </a>
             @endif
-        </div>
+        </nav>
 
-        <!-- Banner Upgrade / Quick tip estilo App Moderno -->
-        <div class="px-5 pb-4">
-            <div class="p-4 rounded-3xl bg-gradient-to-br from-brand-500/10 via-indigo-500/10 to-purple-500/5 border border-brand-200/50 relative overflow-hidden">
-                <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-brand-400/20 rounded-full blur-xl"></div>
+        <!-- Tarjeta FitCloud Sync (estilo Referencia) -->
+        <div class="px-4 pb-3">
+            <div class="p-3.5 rounded-xl bg-studio-surface-low border border-studio-outline/70 relative overflow-hidden">
                 <div class="flex items-center gap-2 text-xs font-bold text-brand-700">
-                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-brand-600 fm-pulse-live"></span>
                     FitCloud Sync
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Control en tiempo real conectado al gimnasio.</p>
+                <p class="text-[11px] text-studio-muted mt-1 leading-relaxed">
+                    Sincronización en tiempo real conectada con el gimnasio.
+                </p>
             </div>
         </div>
 
-        <!-- Perfil Usuario & Botón Salir -->
-        <div class="p-4 border-t border-slate-100 bg-slate-50/70">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    @if($userAvatar)
-                        <img src="{{ $userAvatar }}" alt="Avatar" class="w-10 h-10 rounded-2xl object-cover ring-2 ring-brand-200 shadow-sm">
-                    @else
-                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-sm ring-2 ring-brand-200">
-                            {{ strtoupper(substr(auth()->user()->nombre ?? 'U', 0, 1)) }}
-                        </div>
-                    @endif
-                    <div class="overflow-hidden">
-                        <p class="text-xs font-bold text-slate-900 truncate max-w-[110px]">{{ auth()->user()->nombre ?? 'Usuario' }}</p>
-                        <span class="inline-block text-[9px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">
-                            {{ auth()->user()->rol->nombre_rol ?? 'Usuario' }}
-                        </span>
-                    </div>
-                </div>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" title="Cerrar Sesión" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition duration-200">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                        </svg>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Área Principal de la Aplicación -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
-        
-        <!-- Navbar Superior Moderno Glassmorphism -->
-        <header class="h-20 glass-nav border-b border-slate-100/90 px-6 lg:px-10 flex items-center justify-between z-20 shrink-0">
-            <!-- Mobile Menu Toggle & Brand -->
-            <div class="flex items-center gap-4">
-                <button onclick="document.getElementById('mobile-drawer').classList.toggle('-translate-x-full')" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-                </button>
-                <form action="{{ route('usuarios.index') }}" method="GET" class="hidden sm:flex items-center gap-3">
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                        </span>
-                        <input type="text" name="buscar" placeholder="Buscar atletas, personal o CI..." class="w-72 lg:w-96 pl-10 pr-4 py-2 text-xs rounded-2xl bg-slate-100/80 border border-slate-200/60 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:bg-white transition duration-200" />
-                    </div>
-                </form>
-            </div>
-
-            <!-- Acciones Top Right (Notificaciones, Status, Perfil) -->
-            <div class="flex items-center gap-3 sm:gap-4">
-                <!-- Indicador de Status Sistema -->
-                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-xs font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Sistema Activo
-                </div>
-
-                <!-- Notificaciones -->
-                <div class="relative">
-                    <button id="notif-btn" onclick="document.getElementById('notif-dropdown').classList.toggle('hidden')" class="relative w-10 h-10 rounded-2xl bg-white border border-slate-200/80 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center transition shadow-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brand-600"></span>
-                    </button>
-
-                    <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-floating border border-slate-100 p-3 z-50">
-                        <div class="px-2 py-1.5 border-b border-slate-100 mb-2 flex justify-between items-center">
-                            <span class="text-xs font-bold text-slate-900">Notificaciones</span>
-                            <span class="text-[10px] font-bold text-brand-600">Sistema</span>
-                        </div>
-                        <div class="space-y-2 text-xs">
-                            <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                                <p class="font-bold text-slate-800">Sincronización en Directo</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Control de torniquetes y pases QR activo.</p>
-                            </div>
-                            <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                                <p class="font-bold text-emerald-800">Caja Operativa</p>
-                                <p class="text-[11px] text-emerald-600 mt-0.5">Módulo de cobros y pagos listo.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menú Desplegable de Usuario -->
-                <div class="relative" x-data="{ open: false }">
-                    <button id="user-menu-btn" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')" class="flex items-center gap-3 p-1.5 pr-3 rounded-2xl hover:bg-slate-100/70 transition border border-transparent hover:border-slate-200/60">
+        <!-- Perfil de Usuario & Logout -->
+        @if(auth()->check())
+            <div class="p-3.5 border-t border-studio-outline/50 bg-studio-surface/70">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         @if($userAvatar)
-                            <img src="{{ $userAvatar }}" alt="Avatar" class="w-9 h-9 rounded-xl object-cover ring-1 ring-slate-200 shadow-sm">
+                            <img src="{{ $userAvatar }}" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-200 shrink-0">
                         @else
-                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                            <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                                 {{ strtoupper(substr(auth()->user()->nombre ?? 'U', 0, 1)) }}
                             </div>
                         @endif
-                        <div class="text-left hidden sm:block">
-                            <span class="block text-xs font-bold text-slate-800 leading-tight">{{ auth()->user()->nombre ?? 'Usuario' }}</span>
-                            <span class="block text-[10px] text-slate-400 font-medium">{{ auth()->user()->email ?? '' }}</span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-studio-ink truncate">{{ auth()->user()->nombre }}</p>
+                            <span class="inline-block font-mono text-[9px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded-full bg-studio-secondary-container text-brand-800">
+                                {{ auth()->user()->rol->nombre_rol ?? 'Usuario' }}
+                            </span>
                         </div>
-                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" title="Cerrar Sesión" class="w-9 h-9 flex items-center justify-center text-studio-muted hover:text-studio-error hover:bg-studio-error-container/60 rounded-lg transition">
+                            <span class="material-symbols-outlined text-[20px]">logout</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        @endif
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- Barra Superior Limpia & Móvil-Friendly -->
+        <header class="h-16 lg:h-[72px] fm-glass-bar border-b border-studio-outline/60 px-4 sm:px-6 lg:px-8 flex items-center justify-between z-20 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Botón menú móvil -->
+                <button type="button" onclick="toggleMobileDrawer()" aria-label="Abrir menú"
+                        class="lg:hidden w-10 h-10 rounded-xl bg-studio-surface-low border border-studio-outline/60 text-brand-800 flex items-center justify-center active:scale-95 transition shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">menu</span>
+                </button>
+
+                <!-- Logo compacto visible en móvil -->
+                <a href="{{ route('home') }}" class="flex lg:hidden items-center gap-2 min-w-0">
+                    @if($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="FitManager" class="w-8 h-8 rounded-lg object-contain bg-studio-surface-low p-1 border border-studio-outline/50 shrink-0">
+                    @endif
+                    <div class="truncate">
+                        <span class="font-headline font-bold text-base text-brand-800 leading-none block">FitManager</span>
+                        <span class="font-mono text-[9px] uppercase tracking-widest text-studio-muted block">Pro Studio</span>
+                    </div>
+                </a>
+
+                <!-- Buscador Desktop para Recepción / Admin -->
+                @if($isStaff)
+                    <form action="{{ route('usuarios.index') }}" method="GET" class="hidden lg:flex items-center">
+                        <div class="relative">
+                            <span class="material-symbols-outlined text-[18px] text-studio-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                            <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar atletas, personal o CI..."
+                                   class="w-80 xl:w-96 pl-10 pr-4 py-2 text-xs rounded-lg bg-studio-surface-low border border-studio-outline/70 focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-600 focus:bg-white transition" />
+                        </div>
+                    </form>
+                @else
+                    <div class="hidden lg:flex items-center gap-2 text-xs font-semibold text-studio-muted">
+                        <span class="material-symbols-outlined text-[18px] text-brand-600">verified_user</span>
+                        <span>Portal Oficial del Atleta • Acceso Seguro QR</span>
+                    </div>
+                @endif
+            </div>
+
+            <!-- Controles Derecha -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-success fm-pulse-live"></span>
+                    Sistema Activo
+                </div>
+
+                @if($isCliente)
+                    <a href="{{ route('cliente.dashboard') }}#seccion-qr"
+                       class="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-accent text-on-accent font-bold text-xs shadow-sm active:scale-95 transition">
+                        <span class="material-symbols-outlined text-[17px]">qr_code_2</span>
+                        <span>QR</span>
+                    </a>
+                @endif
+
+                <!-- Notificaciones -->
+                <div class="relative">
+                    <button id="notif-btn" type="button" onclick="document.getElementById('notif-dropdown').classList.toggle('hidden')"
+                            aria-label="Notificaciones"
+                            class="relative w-10 h-10 rounded-xl bg-white border border-studio-outline/70 hover:bg-studio-surface-low text-studio-muted hover:text-brand-700 flex items-center justify-center transition">
+                        <span class="material-symbols-outlined text-[20px]">notifications</span>
+                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
                     </button>
 
-                    <!-- Dropdown Content -->
-                    <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-floating border border-slate-100 p-2 z-50">
-                        <div class="px-3 py-2 border-b border-slate-100 mb-1">
-                            <p class="text-xs font-bold text-slate-800">{{ auth()->user()->nombre }} {{ auth()->user()->apellido }}</p>
-                            <p class="text-[11px] text-slate-400 truncate">{{ auth()->user()->email }}</p>
+                    <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-xl shadow-floating border border-studio-outline/70 p-3 z-50">
+                        <div class="px-2 py-1.5 border-b border-studio-outline/50 mb-2 flex justify-between items-center">
+                            <span class="font-headline text-sm font-bold text-studio-ink">Centro de Actividad</span>
+                            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-studio-secondary-container text-brand-800">En vivo</span>
                         </div>
-                        <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                            Panel de Control
-                        </a>
-                        <div class="my-1 border-t border-slate-100"></div>
-                        <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition text-left">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                                Cerrar Sesión
-                            </button>
-                        </form>
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 rounded-lg bg-studio-surface-low flex items-start gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-success mt-0.5">qr_code_scanner</span>
+                                <div>
+                                    <p class="font-semibold text-studio-ink">Control QR Operativo</p>
+                                    <p class="text-[11px] text-studio-muted mt-0.5">Marca entrada desde tu móvil o escanea en recepción.</p>
+                                </div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-studio-surface-low flex items-start gap-2.5">
+                                <span class="material-symbols-outlined text-[18px] text-brand-600 mt-0.5">cloud_done</span>
+                                <div>
+                                    <p class="font-semibold text-studio-ink">Sincronización Activa</p>
+                                    <p class="text-[11px] text-studio-muted mt-0.5">Membresías y aforo actualizados en la nube.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Menú Perfil -->
+                @if(auth()->check())
+                    <div class="relative">
+                        <button id="user-menu-btn" type="button" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')"
+                                class="flex items-center gap-2.5 p-1 pr-2 rounded-xl hover:bg-studio-surface-low transition border border-transparent hover:border-studio-outline/60">
+                            @if($userAvatar)
+                                <img src="{{ $userAvatar }}" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-200">
+                            @else
+                                <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-xs">
+                                    {{ strtoupper(substr(auth()->user()->nombre ?? 'U', 0, 1)) }}
+                                </div>
+                            @endif
+                            <div class="text-left hidden md:block">
+                                <span class="block text-xs font-bold text-studio-ink leading-tight">{{ auth()->user()->nombre }}</span>
+                                <span class="block text-[10px] text-studio-muted">{{ auth()->user()->email }}</span>
+                            </div>
+                            <span class="material-symbols-outlined text-[18px] text-studio-muted hidden sm:inline-flex">expand_more</span>
+                        </button>
+
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-floating border border-studio-outline/70 p-2 z-50">
+                            <div class="px-3 py-2 border-b border-studio-outline/50 mb-1">
+                                <p class="text-xs font-bold text-studio-ink">{{ auth()->user()->nombre }} {{ auth()->user()->apellido }}</p>
+                                <p class="font-mono text-[11px] text-studio-muted truncate">CI: {{ auth()->user()->ci_nit ?? 'S/N' }}</p>
+                            </div>
+                            <a href="{{ route('home') }}" class="flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-studio-muted hover:text-brand-700 hover:bg-studio-surface-low rounded-lg transition">
+                                <span class="material-symbols-outlined text-[18px]">home</span>
+                                Panel Principal
+                            </a>
+                            <a href="{{ route('rutinas.index') }}" class="flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-studio-muted hover:text-brand-700 hover:bg-studio-surface-low rounded-lg transition">
+                                <span class="material-symbols-outlined text-[18px]">fitness_center</span>
+                                Mis Rutinas
+                            </a>
+                            <div class="my-1 border-t border-studio-outline/50"></div>
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-studio-error hover:bg-studio-error-container/50 rounded-lg transition text-left">
+                                    <span class="material-symbols-outlined text-[18px]">logout</span>
+                                    Cerrar Sesión
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @endif
             </div>
         </header>
 
-        <!-- Mobile Drawer -->
-        <div id="mobile-drawer" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 -translate-x-full transition-transform duration-300 lg:hidden">
-            <div class="w-72 h-full bg-white flex flex-col p-6 shadow-2xl">
-                <div class="flex items-center justify-between pb-6 border-b border-slate-100">
-                    <span class="text-xl font-extrabold bg-gradient-to-r from-brand-700 to-indigo-600 bg-clip-text text-transparent">FitManager</span>
-                    <button onclick="document.getElementById('mobile-drawer').classList.add('-translate-x-full')" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
-                </div>
-                <div class="py-6 space-y-2 flex-1 overflow-y-auto">
-                    @if(auth()->check())
-                        @if($rol === 'CLIENTE')
-                            <a href="{{ route('cliente.dashboard') }}" class="block px-4 py-3 rounded-xl font-bold text-sm bg-brand-50 text-brand-700">📱 Pase QR & Acceso</a>
-                        @endif
-                        @if(in_array($rol, ['RECEPCION', 'RECEPCIONISTA', 'ADMIN', 'ADMINISTRADOR']))
-                            <a href="{{ route('recepcion.dashboard') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">📱 Kiosko QR</a>
-                            <a href="{{ route('asistencias.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">⏱️ Control de Aforo</a>
-                            <a href="{{ route('membresias.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">💳 Membresías</a>
-                            <a href="{{ route('casilleros.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">🔐 Casilleros</a>
-                            <a href="{{ route('pagos.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">💰 Pagos</a>
-                            <a href="{{ route('maquinas.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">⚙️ Máquinas</a>
-                            <a href="{{ route('planes.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">💎 Planes</a>
-                            <a href="{{ route('usuarios.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">👥 Usuarios</a>
-                            <a href="{{ route('evaluaciones.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">🧬 Biometría & Evaluaciones</a>
-                        @endif
-
-                        <a href="{{ route('rutinas.index') }}" class="block px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-brand-50">🏋️ Rutinas & IA</a>
+        <!-- Drawer Lateral Móvil -->
+        <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer(false)" class="fixed inset-0 bg-studio-ink/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+        <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-white z-50 -translate-x-full transition-transform duration-200 ease-out lg:hidden flex flex-col shadow-2xl border-r border-studio-outline/60">
+            <div class="h-16 px-5 flex items-center justify-between border-b border-studio-outline/50">
+                <div class="flex items-center gap-2.5">
+                    @if($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="Logo" class="w-8 h-8 rounded-lg object-contain">
                     @endif
+                    <span class="font-headline font-bold text-lg text-brand-800">FitManager</span>
                 </div>
+                <button type="button" onclick="toggleMobileDrawer(false)" aria-label="Cerrar menú"
+                        class="w-9 h-9 rounded-lg bg-studio-surface-low text-studio-muted flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
             </div>
-        </div>
 
-        <!-- Scrollable Main View Content -->
-        <main class="flex-1 overflow-y-auto p-6 md:p-10 lg:px-12 relative">
-            <div class="max-w-7xl mx-auto pb-12">
+            <div class="p-4 space-y-1 flex-1 overflow-y-auto">
+                @if(auth()->check())
+                    @if($isCliente)
+                        <a href="{{ route('cliente.dashboard') }}" onclick="toggleMobileDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ $currentRoute === 'cliente.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+                            Mi Portal &amp; Pase QR
+                        </a>
+                        <a href="{{ route('cliente.dashboard') }}#seccion-membresia" onclick="toggleMobileDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-studio-ink hover:bg-studio-surface-low">
+                            <span class="material-symbols-outlined text-[20px] text-brand-600">card_membership</span>
+                            Mi Membresía &amp; Planes
+                        </a>
+                        <a href="{{ route('cliente.dashboard') }}#seccion-rutina" onclick="toggleMobileDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-studio-ink hover:bg-studio-surface-low">
+                            <span class="material-symbols-outlined text-[20px] text-brand-600">fitness_center</span>
+                            Entrenamiento de Hoy
+                        </a>
+                    @endif
+
+                    @if($isStaff)
+                        <a href="{{ route('recepcion.dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ $currentRoute === 'recepcion.dashboard' ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">space_dashboard</span> Kiosko &amp; Recepción
+                        </a>
+                        <a href="{{ route('asistencias.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'asistencias') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">schedule</span> Control de Aforo
+                        </a>
+                        <a href="{{ route('membresias.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'membresias') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">credit_card</span> Membresías
+                        </a>
+                        <a href="{{ route('casilleros.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'casilleros') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">lock</span> Casilleros
+                        </a>
+                        <a href="{{ route('pagos.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'pagos') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">payments</span> Pagos &amp; Finanzas
+                        </a>
+                        <a href="{{ route('maquinas.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'maquinas') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">settings</span> Máquinas
+                        </a>
+                        <a href="{{ route('planes.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'planes') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">sell</span> Planes &amp; Tarifas
+                        </a>
+                        <a href="{{ route('usuarios.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'usuarios') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">group</span> Atletas &amp; Personal
+                        </a>
+                        <a href="{{ route('evaluaciones.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'evaluaciones') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                            <span class="material-symbols-outlined text-[20px]">monitoring</span> Biometría
+                        </a>
+                    @endif
+
+                    <a href="{{ route('rutinas.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm {{ str_starts_with($currentRoute, 'rutinas') ? 'bg-brand-600 text-white' : 'text-studio-ink hover:bg-studio-surface-low' }}">
+                        <span class="material-symbols-outlined text-[20px]">auto_awesome</span> Rutinas &amp; IA
+                    </a>
+                @endif
+            </div>
+
+            @if(auth()->check())
+                <div class="p-4 border-t border-studio-outline/50">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-studio-error-container/70 text-studio-error font-bold text-xs flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">logout</span>
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+            @endif
+        </aside>
+
+        <!-- Contenido Principal con scroll fluido -->
+        <main id="main-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 relative">
+            <div class="max-w-6xl mx-auto pb-24 lg:pb-12">
                 @yield('content')
             </div>
         </main>
+
+        <!-- Barra de Navegación Inferior Móvil (Experiencia App Nativa cómoda con el pulgar) -->
+        @if(auth()->check())
+            <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 fm-glass-bar border-t border-studio-outline/70 px-2 pt-2 pb-safe shadow-[0_-8px_24px_-8px_rgba(29,26,35,0.12)]" aria-label="Navegación móvil inferior">
+                @if($isCliente)
+                    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+                        <a href="{{ route('cliente.dashboard') }}#top-inicio" data-mobile-nav="inicio"
+                           class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-brand-700 font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[22px]">home</span>
+                            <span class="text-[10px] mt-0.5">Inicio</span>
+                        </a>
+                        <a href="{{ route('cliente.dashboard') }}#seccion-qr" data-mobile-nav="qr"
+                           class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl bg-brand-600 text-white font-semibold shadow-glow transition active:scale-95">
+                            <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+                            <span class="text-[10px] mt-0.5">Pase QR</span>
+                        </a>
+                        <a href="{{ route('cliente.dashboard') }}#seccion-membresia" data-mobile-nav="membresia"
+                           class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-studio-muted hover:text-brand-700 font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[22px]">card_membership</span>
+                            <span class="text-[10px] mt-0.5">Membresía</span>
+                        </a>
+                        <a href="{{ route('cliente.dashboard') }}#seccion-rutina" data-mobile-nav="rutina"
+                           class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-studio-muted hover:text-brand-700 font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+                            <span class="text-[10px] mt-0.5">Rutina</span>
+                        </a>
+                    </div>
+                @elseif($isStaff)
+                    <div class="grid grid-cols-5 gap-1 max-w-lg mx-auto">
+                        <a href="{{ route('recepcion.dashboard') }}" class="flex flex-col items-center justify-center py-1.5 rounded-xl {{ $currentRoute === 'recepcion.dashboard' ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted' }} font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[21px]">space_dashboard</span>
+                            <span class="text-[10px] mt-0.5">Panel</span>
+                        </a>
+                        <a href="{{ route('asistencias.index') }}" class="flex flex-col items-center justify-center py-1.5 rounded-xl {{ str_starts_with($currentRoute, 'asistencias') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted' }} font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[21px]">schedule</span>
+                            <span class="text-[10px] mt-0.5">Aforo</span>
+                        </a>
+                        <a href="{{ route('membresias.index') }}" class="flex flex-col items-center justify-center py-1.5 rounded-xl {{ str_starts_with($currentRoute, 'membresias') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted' }} font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[21px]">credit_card</span>
+                            <span class="text-[10px] mt-0.5">Planes</span>
+                        </a>
+                        <a href="{{ route('pagos.index') }}" class="flex flex-col items-center justify-center py-1.5 rounded-xl {{ str_starts_with($currentRoute, 'pagos') ? 'bg-brand-600 text-white shadow-glow' : 'text-studio-muted' }} font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[21px]">payments</span>
+                            <span class="text-[10px] mt-0.5">Pagos</span>
+                        </a>
+                        <button type="button" onclick="toggleMobileDrawer(true)" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-studio-muted font-semibold transition active:scale-95">
+                            <span class="material-symbols-outlined text-[21px]">apps</span>
+                            <span class="text-[10px] mt-0.5">Más</span>
+                        </button>
+                    </div>
+                @else
+                    <div class="grid grid-cols-2 gap-2 max-w-xs mx-auto">
+                        <a href="{{ route('rutinas.index') }}" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-brand-600 text-white font-semibold">
+                            <span class="material-symbols-outlined text-[21px]">fitness_center</span>
+                            <span class="text-[10px] mt-0.5">Rutinas</span>
+                        </a>
+                        <button type="button" onclick="toggleMobileDrawer(true)" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-studio-muted font-semibold">
+                            <span class="material-symbols-outlined text-[21px]">menu</span>
+                            <span class="text-[10px] mt-0.5">Menú</span>
+                        </button>
+                    </div>
+                @endif
+            </nav>
+        @endif
     </div>
-    
+
     <script>
-        // Cerrar dropdown al hacer click afuera
-        window.addEventListener('click', function(e) {
+        function toggleMobileDrawer(forceOpen = null) {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('mobile-drawer-overlay');
+            if (!drawer || !overlay) return;
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            const shouldOpen = forceOpen !== null ? forceOpen : isClosed;
+            if (shouldOpen) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('click', function (e) {
             const btn = document.getElementById('user-menu-btn');
             const dropdown = document.getElementById('user-dropdown');
             if (btn && dropdown && !btn.contains(e.target) && !dropdown.contains(e.target)) {

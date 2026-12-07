@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Auth\AccesoQRController;
 use App\Models\Asistencia;
+use App\Models\Membresia;
 use App\Models\Usuario;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -12,6 +14,7 @@ class AsistenciaController extends Controller
     public function index(Request $request)
     {
         $hoy = Carbon::today();
+        Membresia::sincronizarEstadosVencidos();
 
         // Asistencias activas (sin salida marcada)
         $aforoActual = Asistencia::whereNull('fecha_hora_salida')
@@ -38,8 +41,8 @@ class AsistenciaController extends Controller
             $buscar = $request->buscar;
             $query->whereHas('usuario', function ($q) use ($buscar) {
                 $q->where('nombre', 'like', "%{$buscar}%")
-                  ->orWhere('apellido', 'like', "%{$buscar}%")
-                  ->orWhere('email', 'like', "%{$buscar}%");
+                    ->orWhere('apellido', 'like', "%{$buscar}%")
+                    ->orWhere('email', 'like', "%{$buscar}%");
             });
         }
 
@@ -54,6 +57,8 @@ class AsistenciaController extends Controller
             $q->where('nombre_rol', 'CLIENTE');
         })->get();
 
+        $codigoPuertaDiario = AccesoQRController::generarCodigoPuertaDiario($hoy);
+
         return view('recepcion.asistencias.index', compact(
             'aforoActual',
             'capacidadMaxima',
@@ -61,7 +66,8 @@ class AsistenciaController extends Controller
             'totalHoy',
             'atletasAdentro',
             'asistencias',
-            'clientes'
+            'clientes',
+            'codigoPuertaDiario'
         ));
     }
 

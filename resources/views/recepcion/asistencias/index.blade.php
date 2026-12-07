@@ -3,38 +3,61 @@
 @section('content')
 <div class="space-y-8">
 
-    <!-- Header Principal & Control de Aforo -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-900 via-indigo-900 to-purple-900 p-8 md:p-10 text-white shadow-floating">
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute right-1/3 -bottom-20 w-80 h-80 rounded-full bg-brand-500/15 blur-3xl pointer-events-none"></div>
+    <!-- Header Principal & Control de Aforo (Editorial Morado) -->
+    <div class="relative overflow-hidden rounded-2xl bg-brand-800 p-6 sm:p-8 text-white shadow-floating fm-fade-up">
+        @if(file_exists(public_path('img/branding/studio_hero.jpg')))
+            <img src="{{ asset('img/branding/studio_hero.jpg') }}" alt="Control de Aforo" class="absolute inset-0 w-full h-full object-cover opacity-30 fm-hero-bg pointer-events-none">
+        @endif
+        <div class="absolute inset-0 bg-gradient-to-r from-[#420093]/95 via-[#5B21B6]/85 to-[#420093]/75 pointer-events-none"></div>
 
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div class="space-y-2">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-200 text-xs font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-accent"></span>
                     Monitoreo en Tiempo Real
                 </div>
-                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                    Control de Asistencias & Aforo
+                <h1 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Control de Asistencias &amp; Aforo
                 </h1>
-                <p class="text-brand-100/90 text-sm max-w-xl leading-relaxed">
-                    Visualiza la ocupación de las salas de musculación y cardio, registra accesos manuales o valida entradas QR.
+                <p class="text-white/85 text-xs sm:text-sm max-w-xl leading-relaxed">
+                    Visualiza la ocupación en vivo, valida entradas por token QR o CI al instante y gestiona salidas.
                 </p>
             </div>
 
             <!-- Botones de Acción Rápida -->
-            <div class="flex items-center gap-3 shrink-0 flex-wrap">
-                <a href="{{ route('recepcion.dashboard') }}" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs backdrop-blur-md border border-white/20 transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-                    Kiosko QR
+            <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+                <a href="{{ route('recepcion.dashboard') }}" class="fm-btn px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/25 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+                    <span>Kiosko QR</span>
                 </a>
-                <button onclick="document.getElementById('modal-registro-asistencia').classList.remove('hidden')" class="px-6 py-3 rounded-2xl bg-white text-brand-900 font-extrabold text-xs hover:bg-brand-50 transition shadow-lg shadow-black/10 flex items-center gap-2 transform hover:-translate-y-0.5 duration-200">
-                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    Marcar Ingreso Manual
+                <button type="button" onclick="document.getElementById('modal-registro-asistencia').classList.remove('hidden')" class="fm-btn px-5 py-3 rounded-xl bg-accent hover:bg-[#fbbf24] text-on-accent font-bold text-xs shadow-amber-glow flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                    <span>Marcar Ingreso Manual</span>
                 </button>
             </div>
         </div>
     </div>
+
+    <!-- Barra Rápida de Validación QR / CI en Recepción -->
+    <div class="fm-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-studio-secondary-container text-brand-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+            </span>
+            <div>
+                <h3 class="font-headline font-bold text-sm text-studio-ink">Validación Express (Token QR o CI)</h3>
+                <p class="text-xs text-studio-muted">Marca automáticamente entrada o salida verificando vigencia de membresía</p>
+            </div>
+        </div>
+        <form onsubmit="validarRapidoAforo(event)" class="flex gap-2 flex-1 max-w-md">
+            <input type="text" id="aforo-qr-input" required placeholder="Escanea QR o escribe CI..."
+                   class="flex-1 px-3.5 py-2.5 rounded-xl border border-studio-outline bg-studio-surface font-mono text-xs font-semibold focus:bg-white focus:border-brand-600">
+            <button type="submit" class="fm-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-800 text-white font-bold text-xs shrink-0">
+                Validar
+            </button>
+        </form>
+    </div>
+    <div id="aforo-qr-feedback" class="hidden p-3.5 rounded-xl text-xs font-semibold border"></div>
 
     <!-- Alertas Flash -->
     @if(session('success'))
@@ -304,4 +327,43 @@
         </form>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    async function validarRapidoAforo(e) {
+        e.preventDefault();
+        const input = document.getElementById('aforo-qr-input');
+        const box = document.getElementById('aforo-qr-feedback');
+        const token = (input.value || '').trim();
+        if (!token) return;
+
+        try {
+            const res = await fetch("{{ route('qr.validar') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ token })
+            });
+            const data = await res.json();
+            box.classList.remove('hidden');
+            if (!res.ok || data.error) {
+                box.className = 'p-3.5 rounded-xl text-xs font-semibold border bg-studio-error-container border-studio-error/30 text-[#410002]';
+                box.textContent = data.error || 'Código inválido.';
+            } else {
+                box.className = 'p-3.5 rounded-xl text-xs font-semibold border bg-success-container border-success/30 text-on-success-container';
+                box.textContent = data.mensaje + ' Recargando aforo...';
+                input.value = '';
+                setTimeout(() => window.location.reload(), 1200);
+            }
+        } catch (err) {
+            box.classList.remove('hidden');
+            box.className = 'p-3.5 rounded-xl text-xs font-semibold border bg-studio-error-container text-[#410002]';
+            box.textContent = 'Error de conexión al validar el acceso.';
+        }
+    }
+</script>
+@endpush
 @endsection

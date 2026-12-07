@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Pago;
 use App\Models\Membresia;
+use App\Models\Pago;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -25,8 +25,8 @@ class PagoController extends Controller
             $b = $request->buscar;
             $query->whereHas('membresia.usuario', function ($q) use ($b) {
                 $q->where('nombre', 'like', "%{$b}%")
-                  ->orWhere('apellido', 'like', "%{$b}%")
-                  ->orWhere('email', 'like', "%{$b}%");
+                    ->orWhere('apellido', 'like', "%{$b}%")
+                    ->orWhere('email', 'like', "%{$b}%");
             });
         }
 
@@ -39,11 +39,11 @@ class PagoController extends Controller
         $totalDigital = Pago::where('metodo_pago', 'not like', '%Efectivo%')->sum('monto');
 
         return view('recepcion.pagos.index', compact(
-            'pagos', 
-            'membresias', 
-            'totalRecaudado', 
-            'totalHoy', 
-            'totalEfectivo', 
+            'pagos',
+            'membresias',
+            'totalRecaudado',
+            'totalHoy',
+            'totalEfectivo',
             'totalDigital'
         ));
     }
@@ -53,7 +53,7 @@ class PagoController extends Controller
         $request->validate([
             'id_membresia' => 'required|exists:membresias,id_membresia',
             'monto' => 'required|numeric|min:0.5',
-            'metodo_pago' => 'required|string|max:50'
+            'metodo_pago' => 'required|in:Efectivo,Transferencia,QR',
         ]);
 
         Pago::create([
@@ -61,10 +61,10 @@ class PagoController extends Controller
             'id_recepcionista' => auth()->id(),
             'monto' => $request->monto,
             'fecha_pago' => Carbon::now(),
-            'metodo_pago' => $request->metodo_pago
+            'metodo_pago' => $request->metodo_pago,
         ]);
 
-        return redirect()->route('pagos.index')->with('success', 'Pago de $' . number_format($request->monto, 2) . ' registrado exitosamente.');
+        return redirect()->route('pagos.index')->with('success', 'Pago de $'.number_format($request->monto, 2).' registrado exitosamente.');
     }
 
     public function destroy($id)

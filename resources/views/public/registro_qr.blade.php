@@ -2,145 +2,175 @@
 <html lang="es" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto-Registro Express - FitManager</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#420093">
+    <title>Registro Express QR — FitManager Pro Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            300: '#c4b5fd',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        }
-                    },
-                    boxShadow: {
-                        'glow': '0 10px 30px -5px rgba(124, 58, 237, 0.35)',
-                        'floating': '0 25px 50px -12px rgba(124, 58, 237, 0.18)',
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #1e1145 0%, #2e1065 40%, #4c1d95 80%, #6d28d9 100%);
-            min-height: 100vh;
-        }
+        body { font-family: 'Geist', sans-serif; }
+        .font-headline { font-family: 'Outfit', sans-serif; }
+        .font-mono { font-family: 'Geist Mono', monospace; }
+        .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
     </style>
 </head>
-<body class="h-full flex items-center justify-center p-4 selection:bg-brand-500 selection:text-white">
-    
-    <!-- Esferas de luz -->
-    <div class="fixed top-10 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="fixed bottom-10 right-10 w-80 h-80 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none"></div>
+<body class="min-h-screen bg-[#F8F6FC] text-[#1D1A23] antialiased">
+    @php
+        $heroBg = file_exists(public_path('img/branding/studio_hero.jpg'))
+            ? asset('img/branding/studio_hero.jpg')
+            : asset('img/branding/login_hero.jpg');
+    @endphp
 
-    <div class="w-full max-w-lg relative z-10 py-6">
-        
-        <!-- Header -->
-        <div class="text-center mb-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-200 text-xs font-semibold mb-3">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Registro Express por QR
+    <!-- Hero Superior Editorial Morado -->
+    <section class="relative overflow-hidden bg-[#420093] text-white pt-6 pb-24 px-4">
+        @if(file_exists(public_path('img/branding/studio_hero.jpg')) || file_exists(public_path('img/branding/login_hero.jpg')))
+            <img src="{{ $heroBg }}" alt="FitManager Studio" class="absolute inset-0 w-full h-full object-cover opacity-30">
+        @endif
+        <div class="absolute inset-0 bg-gradient-to-br from-[#420093]/95 via-[#5B21B6]/85 to-[#2E006B]/95"></div>
+
+        <div class="relative z-10 max-w-xl mx-auto text-center space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+                Alta Express Móvil • Activación Inmediata
             </div>
-            <h1 class="text-3xl font-extrabold text-white tracking-tight">
-                Únete a FitManager
-            </h1>
-            <p class="text-brand-200 text-xs mt-1">Completa estos datos rápidos para activar tu pase de gimnasio hoy mismo.</p>
+            <h1 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight">Únete a FitManager Pro</h1>
+            <p class="text-xs sm:text-sm text-white/85 max-w-md mx-auto">
+                Elige tu membresía, crea tu cuenta y obtén tu Pase QR de acceso al gimnasio en segundos.
+            </p>
         </div>
 
-        <!-- Tarjeta del Formulario -->
-        <div class="bg-white/95 backdrop-blur-2xl p-7 md:p-9 rounded-3xl shadow-floating border border-white/60 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-fuchsia-500"></div>
+        <svg class="absolute bottom-0 left-0 w-full h-10 text-[#F8F6FC] pointer-events-none" viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <path d="M0,12 Q720,48 1440,12 L1440,48 L0,48 Z" fill="currentColor"></path>
+        </svg>
+    </section>
 
+    <main class="relative z-10 -mt-14 max-w-xl mx-auto px-4 pb-12">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-[#DDD4E8]">
             @if($errors->any())
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-2xl mb-5 text-xs font-semibold">
-                    {{ $errors->first() }}
+                <div class="bg-[#FFDAD6] border border-[#BA1A1A]/30 text-[#410002] p-3.5 rounded-xl mb-5 text-xs font-semibold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-[#BA1A1A]">error</span>
+                    <span>{{ $errors->first() }}</span>
                 </div>
             @endif
 
-            <form action="{{ route('qr.registro.post') }}" method="POST" class="space-y-4">
+            <form action="{{ route('qr.registro.post') }}" method="POST" class="space-y-5">
                 @csrf
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nombre</label>
-                        <input type="text" name="nombre" value="{{ old('nombre') }}" placeholder="Ej. Alex" required 
-                               class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Apellido</label>
-                        <input type="text" name="apellido" value="{{ old('apellido') }}" placeholder="Ej. Morales" required 
-                               class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Correo Electrónico</label>
-                        <input type="email" name="email" value="{{ old('email') }}" placeholder="alex@email.com" required 
-                               class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Teléfono / WhatsApp</label>
-                        <input type="text" name="telefono" value="{{ old('telefono') }}" placeholder="+591 70000000" 
-                               class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
-                    </div>
-                </div>
-
+                <!-- Selector Visual de Plan con Imágenes Reales -->
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Documento / C.I.</label>
-                    <input type="text" name="ci_nit" value="{{ old('ci_nit') }}" placeholder="Ej. 10928374" 
-                           class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Plan de Entrenamiento Seleccionado</label>
-                    <select name="id_plan" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-semibold text-slate-800">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-[#4A4453] mb-2">1. Elige tu Plan de Membresía</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         @foreach($planes as $p)
-                            <option value="{{ $p->id_plan }}" {{ $planSeleccionado == $p->id_plan ? 'selected' : '' }}>
-                                {{ $p->nombre_plan }} — ${{ number_format($p->precio, 2) }} ({{ $p->duracion_dias }} días)
-                            </option>
+                            @php
+                                $nombreLower = strtolower($p->nombre_plan);
+                                $planImg = asset('img/planes/vip.jpg');
+                                if (str_contains($nombreLower, 'black') || str_contains($nombreLower, 'anual')) {
+                                    $planImg = file_exists(public_path('img/planes/black.jpg')) ? asset('img/planes/black.jpg') : asset('img/planes/pro.jpg');
+                                } elseif (str_contains($nombreLower, 'pro') || str_contains($nombreLower, 'trimestral')) {
+                                    $planImg = asset('img/planes/pro.jpg');
+                                }
+                            @endphp
+                            <label class="cursor-pointer group relative rounded-xl overflow-hidden border-2 border-[#E4DCEB] has-[:checked]:border-[#5B21B6] has-[:checked]:ring-2 has-[:checked]:ring-[#5B21B6]/20 transition-all duration-200 hover:-translate-y-1 bg-white">
+                                <input type="radio" name="id_plan" value="{{ $p->id_plan }}" {{ (string) $planSeleccionado === (string) $p->id_plan ? 'checked' : '' }} required class="sr-only peer">
+                                <div class="h-20 relative overflow-hidden bg-[#420093]">
+                                    <img src="{{ $planImg }}" alt="{{ $p->nombre_plan }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#1D1A23]/80 to-transparent"></div>
+                                    <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-white/90 text-[#5B21B6] hidden peer-checked:flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-[15px]">check</span>
+                                    </span>
+                                    <span class="absolute bottom-1.5 left-2 font-mono text-[10px] font-bold text-white bg-black/40 px-2 py-0.5 rounded-full">
+                                        {{ $p->duracion_dias }} días
+                                    </span>
+                                </div>
+                                <div class="p-3">
+                                    <p class="font-headline font-bold text-sm text-[#1D1A23] leading-tight">{{ $p->nombre_plan }}</p>
+                                    <p class="font-mono font-bold text-base text-[#5B21B6] mt-1">${{ number_format($p->precio, 2) }}</p>
+                                </div>
+                            </label>
                         @endforeach
-                    </select>
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Crea tu Contraseña</label>
-                    <input type="password" name="password" placeholder="Mínimo 4 caracteres" required 
-                           class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900">
+                <!-- Datos Personales -->
+                <div class="space-y-3.5 pt-2 border-t border-[#EDE5F2]">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-[#4A4453]">2. Tus Datos de Atleta</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Nombre *</label>
+                            <input type="text" name="nombre" value="{{ old('nombre') }}" placeholder="Ej. Alex" required
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Apellido *</label>
+                            <input type="text" name="apellido" value="{{ old('apellido') }}" placeholder="Ej. Morales" required
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Correo Electrónico *</label>
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="alex@email.com" required
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Teléfono / WhatsApp</label>
+                            <input type="tel" name="telefono" value="{{ old('telefono') }}" placeholder="+591 70000000"
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Documento / C.I.</label>
+                            <input type="text" name="ci_nit" value="{{ old('ci_nit') }}" placeholder="Ej. 10928374"
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#4A4453] mb-1">Contraseña *</label>
+                            <input type="password" name="password" placeholder="Mínimo 4 caracteres" required
+                                   class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm">
+                        </div>
+                    </div>
                 </div>
 
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-4 rounded-2xl transition shadow-glow transform hover:-translate-y-0.5 text-xs tracking-wider uppercase">
-                        Confirmar y Activar Mi Pase
-                    </button>
+                <!-- Método de Pago Inicial -->
+                <div class="pt-2 border-t border-[#EDE5F2]">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-[#4A4453] mb-2">3. Método de Acreditación</span>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer border border-[#CCC3D6] rounded-xl p-3 text-center has-[:checked]:border-[#5B21B6] has-[:checked]:bg-[#F6EEFB] transition">
+                            <input type="radio" name="metodo_pago" value="QR" checked class="sr-only">
+                            <span class="material-symbols-outlined text-[22px] text-[#5B21B6] block mx-auto">qr_code_2</span>
+                            <span class="text-xs font-bold text-[#1D1A23] mt-1 block">Pago QR</span>
+                        </label>
+                        <label class="cursor-pointer border border-[#CCC3D6] rounded-xl p-3 text-center has-[:checked]:border-[#5B21B6] has-[:checked]:bg-[#F6EEFB] transition">
+                            <input type="radio" name="metodo_pago" value="Transferencia" class="sr-only">
+                            <span class="material-symbols-outlined text-[22px] text-[#5B21B6] block mx-auto">account_balance</span>
+                            <span class="text-xs font-bold text-[#1D1A23] mt-1 block">Transf.</span>
+                        </label>
+                        <label class="cursor-pointer border border-[#CCC3D6] rounded-xl p-3 text-center has-[:checked]:border-[#5B21B6] has-[:checked]:bg-[#F6EEFB] transition">
+                            <input type="radio" name="metodo_pago" value="Efectivo" class="sr-only">
+                            <span class="material-symbols-outlined text-[22px] text-[#0D6E4F] block mx-auto">payments</span>
+                            <span class="text-xs font-bold text-[#1D1A23] mt-1 block">En Caja</span>
+                        </label>
+                    </div>
                 </div>
+
+                <button type="submit" class="w-full min-h-[50px] bg-[#5B21B6] hover:bg-[#420093] active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-[#5B21B6]/30 transition text-sm flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">verified</span>
+                    <span>Activar Mi Membresía y Pase QR</span>
+                </button>
             </form>
 
             <div class="mt-5 text-center">
-                <a href="{{ route('login') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-800">
+                <a href="{{ route('login') }}" class="text-xs font-bold text-[#5B21B6] hover:underline">
                     ¿Ya tienes cuenta? Inicia sesión aquí
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>

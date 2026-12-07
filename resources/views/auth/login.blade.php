@@ -2,227 +2,260 @@
 <html lang="es" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - FitManager Pro</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#420093">
+    <title>Iniciar Sesión — FitManager Pro Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Geist"', 'sans-serif'],
+                        headline: ['"Outfit"', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'monospace'],
                     },
                     colors: {
+                        accent: '#F59E0B',
+                        'on-accent': '#1D1A23',
                         brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            300: '#c4b5fd',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
+                            50: '#F6EEFB',
+                            100: '#EBDDFF',
+                            200: '#D3BBFF',
+                            500: '#7C3AED',
+                            600: '#5B21B6',
+                            700: '#4F18A5',
+                            800: '#420093',
+                            900: '#2E006B',
                         }
                     },
                     boxShadow: {
-                        'glow': '0 10px 30px -5px rgba(124, 58, 237, 0.35)',
-                        'floating': '0 25px 50px -12px rgba(124, 58, 237, 0.18)',
+                        'glow': '0 12px 28px -6px rgba(91, 33, 182, 0.42)',
+                        'floating': '0 24px 50px -12px rgba(29, 26, 35, 0.35)',
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #1e1145 0%, #2e1065 40%, #4c1d95 80%, #6d28d9 100%);
-            min-height: 100vh;
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle; }
+        @keyframes heroDrift {
+            0%, 100% { transform: scale(1.02); }
+            50% { transform: scale(1.08); }
         }
-        
-        .bg-pattern {
-            background-image: 
-                radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(217, 70, 239, 0.2) 0%, transparent 40%);
+        .hero-drift { animation: heroDrift 24s ease-in-out infinite; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+        .fade-up { animation: fadeUp 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .fm-btn { position: relative; overflow: hidden; transition: transform 160ms ease, box-shadow 200ms ease, background-color 160ms ease; }
+        .fm-btn::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.28) 50%, transparent 80%);
+            transform: translateX(-120%); transition: transform 520ms ease; pointer-events: none;
+        }
+        .fm-btn:hover::after { transform: translateX(120%); }
+        .fm-btn:hover { transform: translateY(-2px); }
+        .fm-btn:active { transform: scale(0.97); }
     </style>
 </head>
 @php
-    $bgLogin = null;
-    if(file_exists(public_path('img/branding/login_hero.jpg'))) {
-        $bgLogin = asset('img/branding/login_hero.jpg');
-    } elseif(file_exists(public_path('img/branding/gym_bg.jpg'))) {
-        $bgLogin = asset('img/branding/gym_bg.jpg');
-    }
-    
-    $logoLogin = null;
-    if(file_exists(public_path('img/branding/logo.png'))) {
-        $logoLogin = asset('img/branding/logo.png');
-    } elseif(file_exists(public_path('img/branding/logo.svg'))) {
-        $logoLogin = asset('img/branding/logo.svg');
-    }
+    $bgLogin = file_exists(public_path('img/branding/studio_hero.jpg'))
+        ? asset('img/branding/studio_hero.jpg')
+        : (file_exists(public_path('img/branding/login_hero.jpg')) ? asset('img/branding/login_hero.jpg') : null);
+    $logoLogin = file_exists(public_path('img/branding/logo.png')) ? asset('img/branding/logo.png') : null;
+    $coachPortrait = file_exists(public_path('img/branding/coach_studio.jpg')) ? asset('img/branding/coach_studio.jpg') : null;
 @endphp
-<body class="h-full flex items-center justify-center p-4 bg-pattern relative selection:bg-brand-500 selection:text-white"
-      @if($bgLogin) style="background: linear-gradient(rgba(15, 7, 36, 0.85), rgba(46, 16, 101, 0.9)), url('{{ $bgLogin }}') center/cover no-repeat fixed;" @endif>
-    
-    <!-- Elementos decorativos circulares de fondo -->
-    <div class="absolute top-12 left-12 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-12 right-12 w-80 h-80 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    
-    <div class="w-full max-w-md relative z-10 py-6">
-        <!-- Logo Branding Top -->
-        <div class="text-center mb-6">
-            @if($logoLogin)
-                <img src="{{ $logoLogin }}" alt="Logo" class="w-16 h-16 mx-auto object-contain rounded-3xl shadow-floating mb-4">
-            @else
-                <div class="w-16 h-16 mx-auto rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white text-2xl shadow-floating mb-4">
-                    ⚡
+<body class="min-h-screen bg-[#1B0D33] text-[#1D1A23] relative overflow-x-hidden flex items-center justify-center p-4 sm:p-6">
+    @if($bgLogin)
+        <img src="{{ $bgLogin }}" alt="FitManager Pro Studio" class="fixed inset-0 w-full h-full object-cover opacity-35 hero-drift pointer-events-none">
+    @endif
+    <div class="fixed inset-0 bg-gradient-to-br from-[#2B0063]/92 via-[#420093]/85 to-[#15082B]/94 pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-4">
+        <!-- Columna Editorial Desktop (oculta en móvil para carga instantánea) -->
+        <div class="hidden lg:flex lg:col-span-6 flex-col gap-6 text-white pr-4 fade-up">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                Precision Athletic Terminal • FitCloud Sync
+            </div>
+
+            <div class="space-y-3">
+                <h1 class="font-headline text-5xl font-bold tracking-tight leading-[1.08]">
+                    Tu Gimnasio Inteligente en la Palma de tu Mano
+                </h1>
+                <p class="text-sm text-white/80 leading-relaxed max-w-md">
+                    Marca tu entrada desde el teléfono, muestra tu pase QR dinámico, gestiona tu membresía y sigue tu rutina en tiempo real.
+                </p>
+            </div>
+
+            @if($coachPortrait)
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div class="relative h-56 rounded-2xl overflow-hidden border border-white/20 group">
+                        <img src="{{ $coachPortrait }}" alt="Entrenamiento FitManager" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#2B0063]/95 to-transparent">
+                            <p class="text-xs font-bold">Acceso QR Express</p>
+                            <p class="font-mono text-[10px] text-white/75">Check-in en 2 segundos</p>
+                        </div>
+                    </div>
+                    @if(file_exists(public_path('img/branding/athlete_training.jpg')))
+                        <div class="relative h-56 rounded-2xl overflow-hidden border border-white/20 group">
+                            <img src="{{ asset('img/branding/athlete_training.jpg') }}" alt="Atleta FitManager" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#2B0063]/95 to-transparent">
+                                <p class="text-xs font-bold">Rutinas en Vivo</p>
+                                <p class="font-mono text-[10px] text-white/75">Temporizador &amp; cargas</p>
+                            </div>
+                        </div>
+                    @endif
                 </div>
             @endif
-            <h1 class="text-3xl font-extrabold text-white tracking-tight">
-                FitManager <span class="text-brand-300">Pro</span>
-            </h1>
-            <p class="text-brand-200 text-xs mt-1.5 font-medium">Plataforma Inteligente de Fitness & Entrenamiento</p>
         </div>
 
-        <!-- Tarjeta Principal Glassmorphic Blanco -->
-        <div class="bg-white/95 backdrop-blur-2xl p-8 md:p-10 rounded-3xl shadow-floating border border-white/60 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-fuchsia-500"></div>
-
-            <div class="mb-6 flex items-center justify-between">
-                <div>
-                    <h2 class="text-xl font-bold text-slate-900">Iniciar Sesión</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">Ingresa a tu cuenta para continuar</p>
-                </div>
-                <button type="button" onclick="openModalQR()" title="Escanear QR con tu teléfono para registrarte"
-                        class="p-2.5 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-700 transition border border-brand-100/60 flex items-center gap-1.5 text-xs font-bold">
-                    <span>📱</span> QR
-                </button>
+        <!-- Tarjeta de Login Móvil-First -->
+        <div class="lg:col-span-6 w-full max-w-md mx-auto fade-up" style="animation-delay: 80ms;">
+            <!-- Header Marca Móvil -->
+            <div class="text-center lg:hidden mb-5">
+                @if($logoLogin)
+                    <img src="{{ $logoLogin }}" alt="FitManager Logo" class="w-14 h-14 mx-auto rounded-2xl bg-white/95 p-2 shadow-floating mb-3 object-contain">
+                @endif
+                <h1 class="font-headline text-3xl font-bold text-white tracking-tight">FitManager <span class="text-accent">Pro</span></h1>
+                <p class="text-xs text-white/75 mt-1">Tu pase QR y entrenamiento desde el móvil</p>
             </div>
 
-            @if(session('success'))
-                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3.5 rounded-2xl mb-5 text-xs font-semibold flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-[10px]">✓</span>
-                    {{ session('success') }}
-                </div>
-            @endif
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-floating border border-white/70 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#420093] via-[#5B21B6] to-[#F59E0B]"></div>
 
-            @if($errors->any())
-                <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-2xl mb-6 text-xs font-semibold flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-lg bg-rose-500 text-white flex items-center justify-center font-bold text-[10px]">!</span>
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-            <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
-                @csrf
-                
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Correo Electrónico</label>
-                    <div class="relative">
-                        <input type="email" id="input-email" name="email" value="{{ old('email', 'admin@fitmanager.com') }}" required 
-                               class="w-full pl-4 pr-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900 placeholder-slate-400">
+                <div class="flex items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        @if($logoLogin)
+                            <img src="{{ $logoLogin }}" alt="Logo" class="hidden lg:block w-10 h-10 rounded-xl bg-[#F6EEFB] p-1.5 object-contain border border-[#E4DCEB]">
+                        @endif
+                        <div>
+                            <h2 class="font-headline text-2xl font-bold text-[#1D1A23] leading-tight">Iniciar Sesión</h2>
+                            <p class="text-xs text-[#4A4453] mt-0.5">Accede a tu portal de atleta o recepción</p>
+                        </div>
                     </div>
-                </div>
-
-                <div>
-                    <div class="flex justify-between items-center mb-1.5">
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Contraseña</label>
-                    </div>
-                    <div class="relative">
-                        <input type="password" id="input-password" name="password" value="admin123" required 
-                               class="w-full pl-4 pr-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition text-sm bg-slate-50/70 font-medium text-slate-900 placeholder-slate-400">
-                    </div>
-                </div>
-
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3.5 px-4 rounded-2xl transition-all duration-200 shadow-glow transform hover:-translate-y-0.5 text-xs tracking-wider uppercase">
-                        Acceder al Sistema
+                    <button type="button" onclick="openModalQR()"
+                            class="fm-btn px-3 py-2 rounded-xl bg-[#FFEEDE] text-[#472A00] border border-[#FFDDB8] text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
+                        <span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+                        <span>QR</span>
                     </button>
                 </div>
-            </form>
 
-            <!-- Sección de Registro Nuevo Usuario / QR -->
-            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col gap-2.5">
-                <a href="{{ route('registro') }}" 
-                   class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-brand-50 to-indigo-50 hover:from-brand-100 hover:to-indigo-100 text-brand-700 font-bold text-xs tracking-wide transition border border-brand-200/60 text-center flex items-center justify-center gap-2">
-                    <span>✨</span> ¿Nuevo atleta? Regístrate aquí
-                </a>
+                @if(session('success'))
+                    <div class="bg-[#C8EAD7] border border-[#0D6E4F]/30 text-[#003826] p-3.5 rounded-xl mb-5 text-xs font-semibold flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-[#0D6E4F]">check_circle</span>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
 
-                <button type="button" onclick="openModalQR()" 
-                        class="w-full py-2.5 px-4 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold text-xs transition border border-slate-200 text-center flex items-center justify-center gap-2">
-                    <span>📷</span> Registrarse Escaneando Código QR con el Móvil
-                </button>
+                @if(session('error'))
+                    <div class="bg-[#FFDAD6] border border-[#BA1A1A]/30 text-[#410002] p-3.5 rounded-xl mb-5 text-xs font-semibold flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-[#BA1A1A]">error</span>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="bg-[#FFDAD6] border border-[#BA1A1A]/30 text-[#410002] p-3.5 rounded-xl mb-5 text-xs font-semibold flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-[#BA1A1A]">warning</span>
+                        <span>{{ $errors->first() }}</span>
+                    </div>
+                @endif
+
+                <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label for="input-email" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A4453] mb-1.5">Correo Electrónico</label>
+                        <input type="email" id="input-email" name="email" value="{{ old('email', 'cliente@fitmanager.com') }}" required autocomplete="email"
+                               class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm font-medium text-[#1D1A23] transition">
+                    </div>
+
+                    <div>
+                        <label for="input-password" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A4453] mb-1.5">Contraseña</label>
+                        <input type="password" id="input-password" name="password" value="cliente123" required autocomplete="current-password"
+                               class="w-full px-4 py-3 rounded-xl border border-[#CCC3D6] bg-[#F8F6FC] focus:bg-white focus:border-[#5B21B6] focus:ring-2 focus:ring-[#5B21B6]/20 text-base sm:text-sm font-medium text-[#1D1A23] transition">
+                    </div>
+
+                    <button type="submit" class="fm-btn w-full min-h-[48px] bg-[#5B21B6] hover:bg-[#420093] text-white font-bold py-3.5 px-4 rounded-xl shadow-glow text-sm flex items-center justify-center gap-2">
+                        <span>Ingresar a FitManager</span>
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </form>
+
+                <!-- Registro Nuevo Atleta -->
+                <div class="mt-5 pt-5 border-t border-[#E7E0EC] space-y-2.5">
+                    <a href="{{ route('registro') }}"
+                       class="fm-btn w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#F6EEFB] hover:bg-[#EBDDFF] text-[#420093] font-bold text-xs border border-[#D3BBFF] flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">person_add</span>
+                        <span>¿Nuevo atleta? Crear cuenta y activar membresía</span>
+                    </a>
+                </div>
+
+                <!-- Accesos rápidos de prueba -->
+                <div class="mt-5 pt-4 border-t border-[#E7E0EC]">
+                    <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B7485] mb-2.5 text-center">
+                        Cuentas Rápidas de Prueba (1-Click)
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setCredentials('cliente@fitmanager.com', 'cliente123')"
+                                class="px-3 py-2.5 rounded-xl bg-[#F6EEFB] hover:bg-[#EBDDFF] text-[#420093] text-xs font-bold transition border border-[#D3BBFF]/70 flex items-center justify-center gap-1.5 active:scale-95">
+                            <span class="material-symbols-outlined text-[16px]">directions_run</span> Atleta / Móvil
+                        </button>
+                        <button type="button" onclick="setCredentials('admin@fitmanager.com', 'admin123')"
+                                class="px-3 py-2.5 rounded-xl bg-[#F8F6FC] hover:bg-[#EDE5F2] text-[#1D1A23] text-xs font-semibold transition border border-[#E7E0EC] flex items-center justify-center gap-1.5 active:scale-95">
+                            <span class="material-symbols-outlined text-[16px] text-[#5B21B6]">admin_panel_settings</span> Admin
+                        </button>
+                        <button type="button" onclick="setCredentials('recepcion@fitmanager.com', 'recepcion123')"
+                                class="px-3 py-2.5 rounded-xl bg-[#F8F6FC] hover:bg-[#EDE5F2] text-[#1D1A23] text-xs font-semibold transition border border-[#E7E0EC] flex items-center justify-center gap-1.5 active:scale-95">
+                            <span class="material-symbols-outlined text-[16px] text-[#5B21B6]">desk</span> Recepción
+                        </button>
+                        <button type="button" onclick="setCredentials('entrenador@fitmanager.com', 'entrenador123')"
+                                class="px-3 py-2.5 rounded-xl bg-[#F8F6FC] hover:bg-[#EDE5F2] text-[#1D1A23] text-xs font-semibold transition border border-[#E7E0EC] flex items-center justify-center gap-1.5 active:scale-95">
+                            <span class="material-symbols-outlined text-[16px] text-[#5B21B6]">fitness_center</span> Coach
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Acceso Rápido para Pruebas (Quick Test Pills) -->
-            <div class="mt-6 pt-5 border-t border-slate-100">
-                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5 text-center">
-                    Cuentas Rápidas de Prueba (1-Click)
-                </span>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="setCredentials('admin@fitmanager.com', 'admin123')" 
-                            class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 hover:text-brand-700 text-slate-600 text-xs font-semibold transition border border-slate-100 flex items-center justify-center gap-1.5">
-                        👑 Admin
-                    </button>
-                    <button type="button" onclick="setCredentials('recepcion@fitmanager.com', 'recepcion123')" 
-                            class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 hover:text-brand-700 text-slate-600 text-xs font-semibold transition border border-slate-100 flex items-center justify-center gap-1.5">
-                        📋 Recepción
-                    </button>
-                    <button type="button" onclick="setCredentials('entrenador@fitmanager.com', 'entrenador123')" 
-                            class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 hover:text-brand-700 text-slate-600 text-xs font-semibold transition border border-slate-100 flex items-center justify-center gap-1.5">
-                        🏋️ Entrenador
-                    </button>
-                    <button type="button" onclick="setCredentials('cliente@fitmanager.com', 'cliente123')" 
-                            class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 hover:text-brand-700 text-slate-600 text-xs font-semibold transition border border-slate-100 flex items-center justify-center gap-1.5">
-                        👤 Atleta / Cliente
-                    </button>
-                </div>
-            </div>
+            <p class="text-center text-xs text-white/60 mt-5">
+                © {{ date('Y') }} FitManager Pro Studio • Supabase Cloud
+            </p>
         </div>
-
-        <p class="text-center text-xs text-brand-200/70 mt-6">
-            © {{ date('Y') }} FitManager Studio. Todos los derechos reservados.
-        </p>
     </div>
 
-    <!-- Modal Emergente QR de Registro Express -->
-    <div id="modal-qr-registro" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-floating border border-slate-100 relative">
-            <button onclick="closeModalQR()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold p-1">
-                ✕
+    <!-- Modal QR Registro Express -->
+    <div id="modal-qr-registro" class="fixed inset-0 z-50 bg-[#1D1A23]/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-7 max-w-sm w-full text-center shadow-floating border border-[#E4DCEB] relative">
+            <button type="button" onclick="closeModalQR()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-[#F6EEFB] text-[#4A4453] hover:text-[#1D1A23] flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
-            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mx-auto mb-3">
-                📱
+            <div class="w-12 h-12 rounded-xl bg-[#EBDDFF] text-[#420093] flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-[26px]">qr_code_2</span>
             </div>
-            <h3 class="text-lg font-extrabold text-slate-900">Registro Rápido con QR</h3>
-            <p class="text-xs text-slate-400 mt-1 mb-5">
-                Apunta con la cámara de tu celular a este código para abrir el formulario de membresía al instante.
+            <h3 class="font-headline text-xl font-bold text-[#1D1A23]">Registro Express por QR</h3>
+            <p class="text-xs text-[#4A4453] mt-1 mb-5">
+                Escanea con la cámara de tu teléfono para elegir tu plan y activar tu acceso al instante.
             </p>
-            
-            <div class="bg-gradient-to-tr from-brand-600 to-indigo-600 p-2 rounded-3xl inline-block shadow-glow mb-4">
-                <div class="bg-white p-3 rounded-2xl">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={{ urlencode(url('/registro-qr')) }}" 
-                         alt="QR de Registro Express" 
-                         class="w-48 h-48 mx-auto rounded-lg">
+            <div class="bg-gradient-to-tr from-[#420093] to-[#5B21B6] p-2 rounded-2xl inline-block shadow-glow mb-4">
+                <div class="bg-white p-3 rounded-xl">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={{ urlencode(url('/registro-qr')) }}"
+                         alt="QR de Registro Express" class="w-48 h-48 mx-auto rounded-lg">
                 </div>
             </div>
-
-            <p class="text-[11px] font-mono text-brand-600 font-bold bg-brand-50 py-1.5 px-3 rounded-xl border border-brand-100/60 truncate">
+            <p class="font-mono text-[11px] text-[#5B21B6] font-semibold bg-[#F6EEFB] py-1.5 px-3 rounded-lg border border-[#D3BBFF] truncate">
                 {{ url('/registro-qr') }}
             </p>
-            
-            <div class="mt-5">
-                <a href="{{ route('registro') }}" class="text-xs font-bold text-slate-500 hover:text-brand-600 hover:underline">
-                    O abre el formulario directamente en esta pantalla →
-                </a>
-            </div>
+            <a href="{{ route('registro') }}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5B21B6] hover:underline">
+                <span>Abrir formulario directamente</span>
+                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
         </div>
     </div>
 
@@ -231,14 +264,8 @@
             document.getElementById('input-email').value = email;
             document.getElementById('input-password').value = pwd;
         }
-
-        function openModalQR() {
-            document.getElementById('modal-qr-registro').classList.remove('hidden');
-        }
-
-        function closeModalQR() {
-            document.getElementById('modal-qr-registro').classList.add('hidden');
-        }
+        function openModalQR() { document.getElementById('modal-qr-registro').classList.remove('hidden'); }
+        function closeModalQR() { document.getElementById('modal-qr-registro').classList.add('hidden'); }
     </script>
 </body>
 </html>
