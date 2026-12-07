@@ -5,13 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#420093">
     <title>Pasarela de Pago QR — FitManager Pro Studio</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('fitmanager_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
     <style>
         body { font-family: 'Geist', sans-serif; }
+        html.dark { color-scheme: dark; }
+        html.dark body { background-color: #090910 !important; color: #F1F5F9 !important; }
+        html.dark .bg-white { background-color: #131526 !important; }
+        html.dark .bg-\[\#F8F6FC\],
+        html.dark .bg-slate-50 { background-color: #191C32 !important; }
+        html.dark .text-\[\#F8F6FC\] { color: #090910 !important; }
+        html.dark .text-\[\#1D1A23\],
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 { color: #F1F5F9 !important; }
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 { color: #94A3B8 !important; }
+        html.dark .border-slate-200,
+        html.dark .border-slate-100 { border-color: #2B2547 !important; }
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        html.dark select {
+            background-color: #191C32 !important;
+            border-color: #362F57 !important;
+            color: #F1F5F9 !important;
+        }
         .font-headline { font-family: 'Outfit', sans-serif; }
         .font-mono { font-family: 'Geist Mono', monospace; }
         .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
@@ -20,6 +49,13 @@
 <body class="min-h-screen bg-[#F8F6FC] text-[#1D1A23] antialiased">
     <x-loader />
     <section class="relative overflow-hidden bg-[#420093] text-white pt-6 pb-24 px-4">
+        <button type="button" onclick="toggleFitManagerTheme()"
+                aria-label="Cambiar tema claro/oscuro"
+                aria-pressed="false"
+                title="Cambiar a modo oscuro"
+                class="fm-theme-toggle absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white flex items-center justify-center active:scale-95 transition">
+            <span class="material-symbols-outlined text-[20px] fm-theme-icon">dark_mode</span>
+        </button>
         @if(file_exists(public_path('img/branding/studio_hero.jpg')))
             <img src="{{ asset('img/branding/studio_hero.jpg') }}" alt="FitManager" class="absolute inset-0 w-full h-full object-cover opacity-30">
         @endif

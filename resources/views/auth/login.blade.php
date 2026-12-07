@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#420093">
     <title>FitManager Pro Studio — Acceso Inteligente</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('fitmanager_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -12,6 +21,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -52,6 +62,27 @@
     </script>
     <style>
         body { font-family: 'Geist', sans-serif; background-color: #F8F6FC; color: #1D1A23; }
+        html.dark { color-scheme: dark; }
+        html.dark body { background-color: #090910 !important; color: #F1F5F9 !important; }
+        html.dark .bg-white { background-color: #131526 !important; }
+        html.dark .bg-studio-surface,
+        html.dark .bg-slate-50 { background-color: #191C32 !important; }
+        html.dark .text-studio-ink,
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 { color: #F1F5F9 !important; }
+        html.dark .text-studio-surface { color: #090910 !important; }
+        html.dark .text-studio-muted,
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 { color: #94A3B8 !important; }
+        html.dark .border-studio-outline,
+        html.dark .border-slate-200,
+        html.dark .border-slate-100 { border-color: #2B2547 !important; }
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]) {
+            background-color: #191C32 !important;
+            border-color: #362F57 !important;
+            color: #F1F5F9 !important;
+        }
+        html.dark input::placeholder { color: #64748B !important; }
         .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle; }
 
         .fm-floating-nav {
@@ -160,6 +191,13 @@
             </div>
 
             <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleFitManagerTheme()"
+                        aria-label="Cambiar tema claro/oscuro"
+                        aria-pressed="false"
+                        title="Cambiar a modo oscuro"
+                        class="fm-theme-toggle w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center active:scale-95 transition">
+                    <span class="material-symbols-outlined text-[19px] fm-theme-icon">dark_mode</span>
+                </button>
                 <button type="button" onclick="openModalQR()"
                         class="fm-btn px-3.5 py-2 rounded-xl bg-accent text-on-accent font-bold text-xs inline-flex items-center gap-1.5 shadow-amber-glow">
                     <span class="material-symbols-outlined text-[18px]">qr_code_2</span>

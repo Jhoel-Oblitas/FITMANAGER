@@ -1,3 +1,16 @@
+<script>
+    (function () {
+        try {
+            var savedTheme = localStorage.getItem('fitmanager_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {}
+    })();
+</script>
+
 <div
     id="app-loader"
     role="status"
@@ -27,7 +40,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        background-color: #ffffff;
         transition: opacity 300ms ease;
+    }
+
+    html.dark #app-loader {
+        background-color: #020617;
     }
 
     #app-loader.is-hidden {
@@ -38,22 +56,38 @@
     #app-loader #cobra {
         transform-box: fill-box;
         transform-origin: center;
-        animation: cobra-pulse 1.35s ease-in-out infinite;
+        animation: cobra-pulse-spin 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     #app-loader #texto-arriba,
     #app-loader #texto-abajo {
-        animation: text-pulse 1.35s ease-in-out infinite;
+        animation: text-pulse 2.4s ease-in-out infinite;
     }
 
-    @keyframes cobra-pulse {
-        0%, 100% {
-            transform: scale(1);
+    @keyframes cobra-pulse-spin {
+        0% {
+            transform: scale(1) rotate(0deg);
             filter: drop-shadow(0 0 8px rgba(126, 34, 206, 0.35));
         }
-        50% {
-            transform: scale(1.07);
-            filter: drop-shadow(0 0 22px rgba(138, 43, 226, 0.85));
+        20% {
+            transform: scale(1.09) rotate(0deg);
+            filter: drop-shadow(0 0 24px rgba(138, 43, 226, 0.9));
+        }
+        40% {
+            transform: scale(1) rotate(0deg);
+            filter: drop-shadow(0 0 10px rgba(126, 34, 206, 0.45));
+        }
+        72% {
+            transform: scale(1.06) rotate(360deg);
+            filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.95));
+        }
+        86% {
+            transform: scale(1.08) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.8));
+        }
+        100% {
+            transform: scale(1) rotate(360deg);
+            filter: drop-shadow(0 0 8px rgba(126, 34, 206, 0.35));
         }
     }
 
@@ -61,7 +95,7 @@
         0%, 100% {
             opacity: 0.72;
         }
-        50% {
+        20%, 72% {
             opacity: 1;
         }
     }
@@ -72,11 +106,40 @@
         if (window.__fitManagerLoaderInitialized) return;
         window.__fitManagerLoaderInitialized = true;
 
-        var MIN_DISPLAY_MS = 300;
+        var MIN_DISPLAY_MS = 350;
         var MAX_WAIT_MS = 5000;
         var shownAt = Date.now();
         var hideTimer = null;
         var fallbackTimer = null;
+
+        function syncThemeUI() {
+            var isDark = document.documentElement.classList.contains('dark');
+            document.querySelectorAll('.fm-theme-icon').forEach(function (el) {
+                el.textContent = isDark ? 'light_mode' : 'dark_mode';
+            });
+            document.querySelectorAll('.fm-theme-toggle').forEach(function (btn) {
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('title', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+            });
+            var metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', isDark ? '#020617' : '#420093');
+            }
+        }
+
+        window.toggleFitManagerTheme = function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem('fitmanager_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeUI();
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', syncThemeUI);
+        } else {
+            syncThemeUI();
+        }
 
         function getLoader() {
             return document.getElementById('app-loader');
@@ -138,7 +201,7 @@
             hideLoader(true);
         }, MAX_WAIT_MS);
 
-        // 1. Hide on full page load (respecting ~300ms minimum visibility)
+        // 1. Hide on full page load (respecting minimum visibility)
         if (document.readyState === 'complete') {
             hideLoader(false);
         } else {
@@ -191,6 +254,7 @@
 
         // 3. bfcache compatibility (Back / Forward browser buttons)
         window.addEventListener('pageshow', function (event) {
+            syncThemeUI();
             if (event.persisted) {
                 hideLoader(true);
             }
@@ -199,10 +263,12 @@
         // 4. Livewire & Turbo SPA navigation compatibility
         document.addEventListener('livewire:navigating', showLoader);
         document.addEventListener('livewire:navigated', function () {
+            syncThemeUI();
             hideLoader(false);
         });
         document.addEventListener('turbo:visit', showLoader);
         document.addEventListener('turbo:load', function () {
+            syncThemeUI();
             hideLoader(false);
         });
     })();

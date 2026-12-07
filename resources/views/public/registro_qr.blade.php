@@ -5,13 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#420093">
     <title>Registro Express QR — FitManager Pro Studio</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('fitmanager_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
     <style>
         body { font-family: 'Geist', sans-serif; }
+        html.dark { color-scheme: dark; }
+        html.dark body { background-color: #090910 !important; color: #F1F5F9 !important; }
+        html.dark .bg-white { background-color: #131526 !important; }
+        html.dark .bg-\[\#F8F6FC\],
+        html.dark .bg-slate-50 { background-color: #191C32 !important; }
+        html.dark .text-\[\#F8F6FC\] { color: #090910 !important; }
+        html.dark .text-\[\#1D1A23\],
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 { color: #F1F5F9 !important; }
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 { color: #94A3B8 !important; }
+        html.dark .border-slate-200,
+        html.dark .border-slate-100 { border-color: #2B2547 !important; }
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        html.dark select {
+            background-color: #191C32 !important;
+            border-color: #362F57 !important;
+            color: #F1F5F9 !important;
+        }
         .font-headline { font-family: 'Outfit', sans-serif; }
         .font-mono { font-family: 'Geist Mono', monospace; }
         .material-symbols-outlined { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
@@ -24,6 +53,13 @@
             ? asset('img/branding/studio_hero.jpg')
             : asset('img/branding/login_hero.jpg');
     @endphp
+    <button type="button" onclick="toggleFitManagerTheme()"
+            aria-label="Cambiar tema claro/oscuro"
+            aria-pressed="false"
+            title="Cambiar a modo oscuro"
+            class="fm-theme-toggle fixed top-4 right-4 z-30 w-10 h-10 rounded-xl bg-[#420093]/80 hover:bg-[#5B21B6] backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-95 transition shadow-lg">
+        <span class="material-symbols-outlined text-[20px] fm-theme-icon">dark_mode</span>
+    </button>
 
     <!-- Hero Superior Editorial Morado -->
     <section class="relative overflow-hidden bg-[#420093] text-white pt-6 pb-24 px-4">
@@ -74,6 +110,13 @@
                                     $planImg = asset('img/planes/pro.jpg');
                                 }
                             @endphp
+    <button type="button" onclick="toggleFitManagerTheme()"
+            aria-label="Cambiar tema claro/oscuro"
+            aria-pressed="false"
+            title="Cambiar a modo oscuro"
+            class="fm-theme-toggle fixed top-4 right-4 z-30 w-10 h-10 rounded-xl bg-[#420093]/80 hover:bg-[#5B21B6] backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-95 transition shadow-lg">
+        <span class="material-symbols-outlined text-[20px] fm-theme-icon">dark_mode</span>
+    </button>
                             <label class="cursor-pointer group relative rounded-xl overflow-hidden border-2 border-[#E4DCEB] has-[:checked]:border-[#5B21B6] has-[:checked]:ring-2 has-[:checked]:ring-[#5B21B6]/20 transition-all duration-200 hover:-translate-y-1 bg-white">
                                 <input type="radio" name="id_plan" value="{{ $p->id_plan }}" {{ (string) $planSeleccionado === (string) $p->id_plan ? 'checked' : '' }} required class="sr-only peer">
                                 <div class="h-20 relative overflow-hidden bg-[#420093]">

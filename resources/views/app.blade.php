@@ -6,6 +6,15 @@
     <meta name="theme-color" content="#420093">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'FitManager' }} — FitManager Pro Studio</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('fitmanager_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Google Fonts: Outfit (Headlines), Geist (UI Body), Geist Mono (Tabular Metrics) & Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +26,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -292,6 +302,93 @@
                 transition: none !important;
             }
         }
+
+        /* ===================================================================== */
+        /* MODO OSCURO GLOBAL (FITMANAGER PRO STUDIO)                            */
+        /* ===================================================================== */
+        html.dark {
+            color-scheme: dark;
+            --studio-surface: #090910;
+            --studio-ink: #F1F5F9;
+            --studio-outline: #2B2547;
+        }
+        html.dark body {
+            background-color: #090910;
+            color: #F1F5F9;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+        }
+        html.dark .fm-glass-bar {
+            background: rgba(15, 16, 30, 0.92);
+            border-color: rgba(139, 92, 246, 0.22);
+        }
+        html.dark .bg-white {
+            background-color: #131526 !important;
+        }
+        html.dark .bg-studio-surface {
+            background-color: #090910 !important;
+        }
+        html.dark .text-studio-surface {
+            color: #090910 !important;
+        }
+        html.dark .bg-studio-surface-low,
+        html.dark .bg-slate-50,
+        html.dark .bg-gray-50 {
+            background-color: #191C32 !important;
+        }
+        html.dark .bg-slate-100,
+        html.dark .bg-gray-100,
+        html.dark .bg-studio-surface-high {
+            background-color: #212540 !important;
+        }
+        html.dark .text-studio-ink,
+        html.dark .text-slate-900,
+        html.dark .text-slate-800,
+        html.dark .text-gray-900,
+        html.dark .text-gray-800 {
+            color: #F1F5F9 !important;
+        }
+        html.dark .text-studio-muted,
+        html.dark .text-slate-700,
+        html.dark .text-slate-600,
+        html.dark .text-slate-500,
+        html.dark .text-gray-700,
+        html.dark .text-gray-600,
+        html.dark .text-gray-500 {
+            color: #94A3B8 !important;
+        }
+        html.dark .border-studio-outline,
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-gray-200,
+        html.dark .border-gray-100,
+        html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #2B2547 !important;
+        }
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        html.dark select,
+        html.dark textarea {
+            background-color: #191C32 !important;
+            border-color: #362F57 !important;
+            color: #F1F5F9 !important;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748B !important;
+        }
+        html.dark table thead {
+            background-color: #191C32 !important;
+        }
+        html.dark table tbody tr:hover {
+            background-color: rgba(124, 58, 237, 0.1) !important;
+        }
+        html.dark .hover\:bg-slate-50:hover,
+        html.dark .hover\:bg-gray-50:hover,
+        html.dark .hover\:bg-studio-surface-low:hover {
+            background-color: #212540 !important;
+        }
     </style>
     @stack('styles')
 </head>
@@ -419,6 +516,15 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-400 fm-pulse-live"></span>
                     <span>En vivo</span>
                 </div>
+
+                <!-- Selector de Tema (Claro / Oscuro) -->
+                <button type="button" onclick="toggleFitManagerTheme()"
+                        aria-label="Cambiar tema claro/oscuro"
+                        aria-pressed="false"
+                        title="Cambiar a modo oscuro"
+                        class="fm-theme-toggle w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center active:scale-95 transition">
+                    <span class="material-symbols-outlined text-[20px] fm-theme-icon">dark_mode</span>
+                </button>
 
                 <!-- Notificaciones -->
                 <div class="relative">
