@@ -18,6 +18,7 @@
     </style>
 </head>
 <body class="min-h-screen bg-[#F8F6FC] text-[#1D1A23] antialiased">
+    <x-loader />
     @php
         $heroBg = file_exists(public_path('img/branding/studio_hero.jpg'))
             ? asset('img/branding/studio_hero.jpg')

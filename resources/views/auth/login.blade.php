@@ -132,6 +132,7 @@
     $logoLogin = file_exists(public_path('img/branding/logo.png')) ? asset('img/branding/logo.png') : null;
 @endphp
 <body class="min-h-screen bg-studio-surface text-studio-ink antialiased">
+    <x-loader />
 
     <!-- Barra Flotante Glass Violet (Estilo Referencia) -->
     <header class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">

@@ -296,6 +296,7 @@
     @stack('styles')
 </head>
 <body class="min-h-full text-studio-ink antialiased selection:bg-studio-secondary-container selection:text-brand-800">
+    <x-loader />
     @php
         $rol = auth()->check() ? strtoupper(auth()->user()->rol->nombre_rol ?? '') : '';
         $isCliente = $rol === 'CLIENTE';

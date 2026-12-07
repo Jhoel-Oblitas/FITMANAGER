@@ -18,6 +18,7 @@
     </style>
 </head>
 <body class="min-h-screen bg-[#F8F6FC] text-[#1D1A23] antialiased">
+    <x-loader />
     <section class="relative overflow-hidden bg-[#420093] text-white pt-6 pb-24 px-4">
         @if(file_exists(public_path('img/branding/studio_hero.jpg')))
             <img src="{{ asset('img/branding/studio_hero.jpg') }}" alt="FitManager" class="absolute inset-0 w-full h-full object-cover opacity-30">
